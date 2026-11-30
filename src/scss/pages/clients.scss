@@ -76,22 +76,21 @@
           }
         }
 
+        // Every logo gets the same box and is fitted inside it. Before, each
+        // logo kept its own file size (`width/height: auto`), so small files
+        // (Airpay, Tata Coffee, Aurum ...) looked tiny next to big ones.
         img {
-          width: auto;
-          height: auto;
-          max-width: 75%;
-          max-height: 100%;
+          width: 60%;
+          height: 11rem;
           object-fit: contain;
 
           @media (min-width: 1024px) and (max-width: 1440px) {
-            max-width: 55%;
-            max-height: 12rem;
-            width: 100%;
+            width: 56%;
+            height: 10rem;
           }
           @include mobile() {
-            max-width: 55%;
-            max-height: 12rem;
-            width: 100%;
+            width: 58%;
+            height: 11rem;
           }
         }
 

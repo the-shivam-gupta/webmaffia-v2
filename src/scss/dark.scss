@@ -114,6 +114,7 @@ html{
         .blog_enquiry{
             background: rgba(255, 255, 255, 0.04);
             color: $white;
+            scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
             [role="listbox"]{
                 background: #1c1c1c !important;
                 color: $white !important;
@@ -401,6 +402,18 @@ html{
                     }
                 }
             }
+            // "Contact Us": black pill in light mode, so the inverse here (white
+            // pill, dark text); hover swaps back to black with white text.
+            .right_menu .cta{
+                background: $white;
+                border-color: $white;
+                color: $black;
+                &:hover{
+                    background: $black;
+                    border-color: $white;
+                    color: $white;
+                }
+            }
             .logo, .menu{
                 img{
                     filter: invert(1);
@@ -429,6 +442,15 @@ html{
                 color: $white;
                 &::after{
                     background: rgba($white, 0.6);
+                }
+                &:hover,
+                &:focus-visible{
+                    color: rgba($white, 0.6);
+                }
+                // The arrow keeps its own colour when the text fades (black in
+                // light mode), so it needs its own white here.
+                .services_item_arrow{
+                    color: $white;
                 }
             }
         }
@@ -688,10 +710,6 @@ html{
             .footer_legal_links a {
                 color: $black_60;
 
-                &::after {
-                    background: $black_60;
-                }
-
                 &:hover {
                     color: $black;
                 }
@@ -898,6 +916,19 @@ html.active .home_industries{
     }
 }
 
+// "Industries we serve" linked tiles: white arrow, label fades to 60% white on hover.
+html.active .service_industries a.industries_cell{
+    .industries_arrow{
+        color: $white;
+    }
+    &:hover,
+    &:focus-visible{
+        .industries_name{
+            color: rgba($white, 0.6);
+        }
+    }
+}
+
 // Statistics bar icons are dark artwork; turn them white on the dark theme.
 html.active .statistics_bar .statistics_icon{
     filter: brightness(0) invert(1);
@@ -991,6 +1022,11 @@ html.active .blog_section .blog_set .blog_page .blog_content{
     blockquote{
         border-color: rgba($white, 0.3);
     }
+    // underline of links in the article text (always shown, slides out on hover)
+    p a,
+    li a{
+        background-image: linear-gradient(rgba($white, 0.6), rgba($white, 0.6));
+    }
 }
 
 // Service detail pages (dark theme): text and borders that were hard-coded to
@@ -1063,6 +1099,10 @@ html.active .testimonial .slide_cta{
         span{
             color: inherit;
         }
+        // the arrow keeps its own colour while the text fades
+        &::after{
+            background-color: $white;
+        }
         &:hover,
         &:focus-visible{
             color: rgba($white, 0.6);
@@ -1076,6 +1116,22 @@ html.active .home_blogs .other_blogs .blog_item{
         &:hover{
             box-shadow: none;
         }
+    }
+}
+
+// /contact "Let's Talk" button (dark theme): same white outline pill that fills
+// white with a dark label on hover.
+html.active .contact_us .form button.klaviyo-form-button{
+    background: transparent !important;
+    color: $white !important;
+    -webkit-text-fill-color: $white !important;
+    border: 0.1rem solid rgba($white, 0.5) !important;
+    &:hover,
+    &:focus-visible{
+        background: $white !important;
+        color: $black !important;
+        -webkit-text-fill-color: $black !important;
+        border-color: $white !important;
     }
 }
 

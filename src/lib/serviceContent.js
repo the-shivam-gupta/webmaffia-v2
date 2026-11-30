@@ -219,8 +219,11 @@ function buildLogoTitleItems(rawLists) {
         ?.replace(/.[^.]+$/, "")
         .replace(/(_[0-9a-f]{8,})+$/i, "")
         .replace(/_/g, " ");
-      const title =
-        item.title?.trim() || item.logo?.alternativeText?.trim() || fileName?.trim() || "";
+      // File names are split on "_", so "B2B_Manufacturing" arrives as "B2 B
+      // Manufacturing"; join it back.
+      const title = (
+        item.title?.trim() || item.logo?.alternativeText?.trim() || fileName?.trim() || ""
+      ).replace(/\bB2 B\b/gi, "B2B");
       if (!title) return null;
 
       const media = item.logo ?? item.icons?.find((entry) => entry.logo)?.logo;
@@ -240,7 +243,7 @@ function buildLogoTitleItems(rawLists) {
         logo: media
           ? {
               url: getStrapiImageUrl(media),
-              alt: media.alternativeText || title,
+              alt: media.alternativeText?.replace(/\bB2 B\b/gi, "B2B") || title,
               width: media.width,
               height: media.height,
             }

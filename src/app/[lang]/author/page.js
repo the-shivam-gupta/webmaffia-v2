@@ -83,7 +83,7 @@ export default async function AuthorsPage({ params }) {
                                     {author.designation ? (
                                         <div className="author_designation">{author.designation}</div>
                                     ) : null}
-                                    <span className="link blog_link">
+                                    <span className="blog_read_more">
                                         {count}{" "}
                                         {t(lang, count === 1 ? "author.articleOneUpper" : "author.articleManyUpper")}
                                     </span>

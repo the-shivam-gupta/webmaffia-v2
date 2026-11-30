@@ -184,13 +184,6 @@ export default async function AwardsPage() {
               </div>
             ))}
           </div>
-          <Image
-            src="/assets/images/award_vector.webp"
-            alt=""
-            className="award_vector dark_img"
-            width={340}
-            height={491}
-          />
         </section>
 
         {faqItems.length > 0 && (

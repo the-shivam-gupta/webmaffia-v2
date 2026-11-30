@@ -148,8 +148,8 @@ export default function ContactPage() {
           </ul>
           <p className="contact_text">
             Not sure which applies? Describe the problem in the form above or email{" "}
-            <a href="mailto:hello@webmaffia.com">hello@webmaffia.com</a> and
-            we&apos;ll point you to the right team.
+            <a href="mailto:hello@webmaffia.com">hello@webmaffia.com</a>{" "}
+            and we&apos;ll point you to the right team.
           </p>
         </section>
 

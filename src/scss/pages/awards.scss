@@ -29,17 +29,39 @@
     .awards_box{
         margin: auto;
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        justify-content: center;
-        gap: 10rem;
+        // Three equal columns on desktop. Every card has the same width and is
+        // centred in its column (see .awards_item), so all rows line up and the
+        // space left of the first column equals the space right of the last.
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10rem 8rem;
+        // Two on tablets so the large type still fits.
+        @include tablet(){
+            grid-template-columns: repeat(2, 1fr);
+        }
         @include mobile(){
             grid-template-columns: 1fr;
             place-items: center;
         }
         .awards_item{
             color: #000;
+            min-width: 0;
+            // Same width for every card, centred in its column. (Centring cards
+            // of different widths would only move the narrow ones, and
+            // columns sized to their widest card made the rows look uneven.)
+            width: 100%;
+            max-width: 40rem;
+            justify-self: center;
             @include mobile(){
+                max-width: none;
+            }
+            // The global `.h3` is 60% wide, which squeezed the title into two
+            // lines inside each column; let it use the whole column.
+            .h3{
                 width: 100%;
+                margin-bottom: 2.4rem;
+                @include mobile(){
+                    margin-bottom: 4rem;
+                }
             }
             // Every award image gets the same box and is fitted inside it, so
             // tightly cropped logos don't balloon and padded photos don't
@@ -61,18 +83,20 @@
             .award_date{
                 font-size: 3.422rem;
                 color: rgba($color: #000, $alpha: .3);
-                margin-bottom: 1rem;
+                margin-bottom: 1.6rem;
                 line-height: 1;
                 @include mobile(){
                     font-size: 5rem;
+                    margin-bottom: 3rem;
                 }
             }
             .award_type{
                 font-size: 5.081rem;
-                margin-bottom: 1rem;
+                margin-bottom: 2.4rem;
                 line-height: 1;
                 @include mobile(){
                     font-size: 7rem;
+                    margin-bottom: 4rem;
                 }
             }
             .about_award{
@@ -84,21 +108,6 @@
                     }
                 }
             }
-        }
-    }
-    .award_vector{
-        position: absolute;
-        top: 63%;
-        right: -.1%;
-        transform: translateY(-50%);
-        width: 34rem;
-        @include mobile(){
-            position: relative;
-            top: auto;
-            right: auto;
-            transform: translate(0);
-            width: 100%;
-            margin-top: 10rem;
         }
     }
 }

@@ -28,23 +28,12 @@
             display: inline-block;
             color: inherit;
             text-decoration: none;
+            transition: opacity 0.3s ease;
 
-            &::after{
-                content: "";
-                position: absolute;
-                width: calc(100% - 1rem);
-                left: 0;
-                bottom: -0.2rem;
-                height: 0.1rem;
-                background: currentColor;
-                transform: scaleX(0);
-                transform-origin: bottom right;
-                transition: transform 0.3s ease-in;
-            }
-
-            &:hover::after{
-                transform: scaleX(1);
-                transform-origin: bottom left;
+            // No underline: on hover the text just gets lighter.
+            &:hover,
+            &:focus-visible{
+                opacity: 0.5;
             }
         }
     }
@@ -226,38 +215,10 @@
 }
 
 .service_why_choose{
-    // "About Us": no strike-through. Same behaviour as the homepage
-    // `.banner_cta_secondary`: a thin underline under the whole label that
-    // retracts to the right on hover.
+    // "About Us": no strike-through, no underline; arrow button style of the
+    // home page's "View all" links (see `.home_wrapper .cta_text`).
     .cta_text{
-        position: relative;
-        display: inline-block;
         margin-top: 2rem;
-        padding-bottom: 0.8rem;
-        span{
-            color: inherit;
-            &::before{
-                display: none;
-            }
-        }
-        &::after{
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 100%;
-            height: 1px;
-            background: currentColor;
-            opacity: 0.6;
-            transform: scaleX(1);
-            transform-origin: bottom left;
-            transition: transform 0.3s ease-in;
-        }
-        &:hover::after,
-        &:focus-visible::after{
-            transform: scaleX(0);
-            transform-origin: bottom right;
-        }
     }
 }
 
@@ -428,9 +389,9 @@
         }
     }
     // Linked tile (industry page). It has to read as clickable without a
-    // hover: an arrow after the label and a faint underline are always shown;
-    // on hover the whole card area lifts slightly, the underline
-    // firms up and the arrow nudges right.
+    // hover: an arrow after the label is always shown (no underline); on hover
+    // the whole card area lifts slightly, the label fades and the arrow
+    // (which keeps its own colour) nudges right.
     a.industries_cell{
         // A small card around the icon and label: the whole card (padding
         // included) is the link and the hover area. The negative margin equals
@@ -456,10 +417,8 @@
             align-items: center;
             gap: 1rem;
             width: fit-content;
-            text-decoration: underline;
-            text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
-            text-underline-offset: .6rem;
-            transition: text-decoration-color .3s ease;
+            text-decoration: none;
+            transition: color .3s ease;
             @include mobile(){
                 gap: 1.4rem;
             }
@@ -468,13 +427,15 @@
             flex: none;
             width: 1.4em;
             height: .7em;
+            // own colour, so it stays solid while the label fades on hover
+            color: $black;
             transition: transform .3s ease;
         }
         &:hover,
         &:focus-visible{
             transform: translateY(-.4rem);
             .industries_name{
-                text-decoration-color: currentColor;
+                color: $black_60;
             }
             .industries_arrow{
                 transform: translateX(.6rem);
@@ -493,13 +454,13 @@
     }
     .industries_name{
         margin: 0;
-        font-size: 1.8rem;
+        font-size: 2rem;
         letter-spacing: 0;
         font-weight: 400;
         line-height: 1.3;
         color: $black;
         @include mobile(){
-            font-size: 3.2rem;
+            font-size: 3.6rem;
             line-height: 1.25;
         }
     }
@@ -844,8 +805,8 @@ html.active .service_detail .service_updated{
 
 // "On this page" contents: a small label and one row of short links
 // (ServiceToc.js), placed below the statistics bar. No rules around it, so it
-// doesn't read as a second statistics bar. The section being read is
-// underlined (aria-current). rem is only 4px on phones, hence the larger rem
+// doesn't read as a second statistics bar. The section being read is a
+// filled pill (aria-current). rem is only 4px on phones, hence the larger rem
 // values there. Dark mode sets the text colour explicitly.
 .service_detail .service_toc{
     margin: 10rem 0 14rem;
@@ -862,7 +823,7 @@ html.active .service_detail .service_updated{
     font-size: 1.4rem;
     letter-spacing: 0.3rem;
     text-transform: uppercase;
-    opacity: 0.6;
+    opacity: 1;
     @include mobile(){
         margin-bottom: 4.5rem;
         font-size: 3rem;
@@ -872,41 +833,52 @@ html.active .service_detail .service_updated{
 .service_detail .service_toc_list{
     display: flex;
     flex-wrap: wrap;
-    gap: 1.4rem 4.4rem;
+    gap: 1.4rem;
     margin: 0;
     padding: 0;
     list-style: none;
     @include mobile(){
-        gap: 4rem 7rem;
+        gap: 2.4rem;
     }
+    // Pills, same look as the "Our other services" pills (.svc_other_item):
+    // hairline border, fully rounded, fills black on hover and for the section
+    // being read (aria-current). Smaller than those, on purpose.
     a{
         display: inline-block;
-        padding-bottom: 0.7rem;
-        font-size: 2.2rem;
+        padding: 1.1rem 2.2rem;
+        font-size: 1.8rem;
         line-height: 1.2;
-        border-bottom: 0.2rem solid transparent;
-        // Full-strength text colour (it was faded to 55%, which read as grey);
-        // the hover / current underline marks the active link instead.
+        border: .1rem solid #cfcfcf;
+        border-radius: 10rem;
         color: $black;
-        transition: border-color 0.3s ease;
+        transition: background-color .3s ease, color .3s ease, border-color .3s ease;
         @include mobile(){
-            padding-bottom: 1.4rem;
-            font-size: 3.6rem;
-            border-bottom-width: 0.5rem;
+            padding: 2rem 3.6rem;
+            font-size: 3.2rem;
         }
         &:hover,
-        &:focus-visible{
-            border-bottom-color: currentColor;
-        }
+        &:focus-visible,
         &[aria-current]{
-            border-bottom-color: currentColor;
+            background: $black;
+            border-color: $black;
+            color: $white;
         }
     }
 }
 html.active .service_detail{
-    .service_toc_title,
-    .service_toc_list a{
+    .service_toc_title{
         color: $white;
+    }
+    .service_toc_list a{
+        border-color: rgba($white, 0.3);
+        color: $white;
+        &:hover,
+        &:focus-visible,
+        &[aria-current]{
+            background: $white;
+            border-color: $white;
+            color: $black;
+        }
     }
 }
 // Clear the fixed header when jumping to a section (e.g. a #link in the URL).

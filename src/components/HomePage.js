@@ -448,10 +448,10 @@ export function TestimonialsSection({ section, testimonials }) {
 
       <div className="slide_cta">
         <div className="swiper-button-prev cta_text">
-          <span>Previous</span> View
+          <span>Previous</span>
         </div>
         <div className="swiper-button-next cta_text">
-          View <span>Next</span>
+          <span>Next</span>
         </div>
       </div>
       <div className="swiper-pagination" />

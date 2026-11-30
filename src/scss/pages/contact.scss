@@ -34,6 +34,27 @@
         margin-bottom: 14rem;
         overflow: visible;
 
+        // The form looks like the service pages' "Let's talk" form
+        // (`.home_contact_form`). Colours come from the light-theme block in
+        // home-sections.scss and the dark one in dark.scss; the "Let's Talk"
+        // pill takes the same size here.
+        button.klaviyo-form-button{
+            height: auto !important;
+            min-height: 0 !important;
+            padding: vw(18) vw(48) !important;
+            border-radius: vw(60) !important;
+            font-size: vw(22) !important;
+            line-height: 1.2 !important;
+            letter-spacing: 0.04em;
+            opacity: 1 !important;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+            @include mobile(){
+                padding: vw-mobile(14) vw-mobile(36) !important;
+                border-radius: vw-mobile(50) !important;
+                font-size: vw-mobile(16) !important;
+            }
+        }
+
         .formWarpperx,
         [class*="klaviyo-form"],
         [class*="klaviyo-form"] form {
@@ -346,10 +367,15 @@
     @include mobile(){
         max-width: none;
     }
+    // No underline: the link just gets lighter on hover.
     a{
         color: inherit;
-        text-decoration: underline;
-        text-underline-offset: 0.3rem;
+        text-decoration: none;
+        transition: opacity 0.3s ease;
+        &:hover,
+        &:focus-visible{
+            opacity: 0.5;
+        }
     }
     strong{
         font-weight: 500;
@@ -376,6 +402,11 @@
 }
 .contact_us .contact_services{
     list-style: disc;
+    // Each bullet on one line (no 96rem cap); it still wraps on narrow screens.
+    max-width: none;
+    li{
+        max-width: none;
+    }
 }
 .contact_us .contact_steps{
     list-style: decimal;

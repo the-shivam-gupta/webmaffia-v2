@@ -275,8 +275,8 @@ export default async function AboutPage() {
         <div className="about_award">
           <LogoGridSection section={awardsSection}>
             <div className="about_cta">
-              <Link href="/services" className="cta_text">
-                Next up <span>Services</span>
+              <Link href="/awards" className="cta_text">
+                View all <span>Awards</span>
               </Link>
             </div>
           </LogoGridSection>

@@ -257,6 +257,14 @@
                 max-width: none;
             }
         }
+        // The global `p` carries a 65px bottom margin, which left big gaps
+        // between these paragraphs, the list and the CTA. Tighter here.
+        p{
+            margin-bottom: 2.4rem;
+            @include mobile(){
+                margin-bottom: 4.8rem;
+            }
+        }
         a:not(.cta_text){
             color: inherit;
             text-decoration: underline;
@@ -351,21 +359,37 @@
         margin: 2rem 0 3rem;
         padding-left: 3rem;
         list-style: disc;
+        li + li{
+            margin-top: 1.6rem;
+        }
         @include mobile(){
             padding-left: 6rem;
             // li is not covered by the global mobile `p` size rule.
             li{
                 font-size: vw-mobile(14);
             }
+            li + li{
+                margin-top: 3.2rem;
+            }
+        }
+    }
+    // Email / phone links: no underline; on hover the colour fades to 50%.
+    // (Written with .services_start to out-rank `.services_start a:not(.cta_text)`.)
+    .services_start .services_start_list a:not(.cta_text){
+        text-decoration: none;
+        transition: opacity 0.3s ease;
+        &:hover,
+        &:focus-visible{
+            opacity: 0.5;
         }
     }
     // "Start a project": same CTA as the home page's .services_grid .services_more.
     .services_start .services_more{
         display: flex;
         justify-content: flex-start;
-        margin-top: vw(100);
+        margin-top: vw(40);
         @include mobile(){
-            margin-top: vw-mobile(48);
+            margin-top: vw-mobile(32);
         }
         // Same arrow button as the home page's "View all" links (see
         // `.home_wrapper .cta_text`): no strike-through, no underline, arrow

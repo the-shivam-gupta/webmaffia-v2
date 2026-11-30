@@ -8,7 +8,11 @@
     position: relative;
     z-index: 2;
     padding-top: vw(155) !important;
+    // Still hides sideways overflow, but `clip` (unlike `hidden`) doesn't make
+    // this wrapper a scroll container, which would stop every `position: sticky`
+    // inside it (e.g. the blog enquiry card) from following the page scroll.
     overflow-x: hidden;
+    overflow-x: clip;
     @include mobile(){
         padding-top: vw-mobile(84) !important;
     }
@@ -665,25 +669,12 @@ p{
         background: $black;
         border-radius: vw(10);
     }
+    // Links inside paragraphs: no underline, the text just gets lighter on hover.
     a{
-        position: relative;
-        &::after{
-            content: '';
-            position: absolute;
-            width: 100%;
-            left: 0;
-            bottom: 0;
-            height: vw(1.5);
-            background: $black_60;
-            transform: scaleX(0);
-            transform-origin: bottom right;
-            transition: transform 0.3s ease-in;
-        }
-        &:hover{
-            &::after{
-                transform: scaleX(1);
-                transform-origin: bottom left;
-            }
+        transition: opacity 0.3s ease;
+        &:hover,
+        &:focus-visible{
+            opacity: 0.5;
         }
     }
     @include mobile(){
@@ -721,7 +712,10 @@ p{
 // currentColor arrow untouched) and the arrow (always shown) nudges right.
 .home_wrapper .cta_text,
 .home_wrapper .features_all,
-.cta_work .cta_text{
+.cta_work .cta_text,
+.about_cta .cta_text,
+.about_container .about_content .cta_text,
+.service_why_choose .cta_text{
     display: inline-flex;
     align-items: center;
     gap: vw(12);
@@ -971,6 +965,8 @@ p{
         &:hover,
         &:focus-visible{
             color: $black_60;
+            // has the `.link` class, whose hover opacity would also fade the arrow
+            opacity: 1;
         }
         // Plain pointed arrow (not the animated ::after arrow of .cta_text).
         .services_item_arrow{
@@ -1749,15 +1745,11 @@ h2, .sub_heading{
                     color: inherit;
                 }
             }
-            .swiper-navigation-icon{
-                width: vw-mobile(8) !important;
-                height: vw-mobile(14) !important;
-                fill: currentColor;
-                color: inherit;
-            }
         }
-        // Swiper chevrons kept (nudge in their direction on hover). Hover also
-        // fades the text like `.services_item_link`.
+        // Swiper's chevron icon is hidden; the site's thin pointed arrow (the
+        // `pointed_arrow` mask, as on "View all" links) is drawn instead, ←
+        // before "Previous" and → after "Next". It nudges in its
+        // direction on hover while the text fades like `.services_item_link`.
         .swiper-button-prev,
         .swiper-button-next{
             // Own colour change only: ignore the shared "View All" text fade.
@@ -1768,6 +1760,13 @@ h2, .sub_heading{
                 color: inherit;
             }
             .swiper-navigation-icon{
+                display: none;
+            }
+            // The arrow keeps its own (black) colour while the text fades.
+            &::after{
+                @include pointed_arrow;
+                display: inline-block;
+                background-color: $black;
                 transition: transform 0.3s ease;
             }
             &:hover,
@@ -1776,18 +1775,23 @@ h2, .sub_heading{
                 -webkit-text-fill-color: currentColor;
             }
         }
-        .swiper-button-prev:hover .swiper-navigation-icon,
-        .swiper-button-prev:focus-visible .swiper-navigation-icon{
-            transform: rotate(180deg) translateX(vw(7));
+        // `.slide_cta` puts the arrow first in "Previous" (row-reverse), so
+        // it only needs flipping to point left.
+        .swiper-button-prev::after{
+            transform: rotate(180deg);
+        }
+        .swiper-button-prev:hover::after,
+        .swiper-button-prev:focus-visible::after{
+            transform: rotate(180deg) translateX(vw(8));
             @include mobile(){
-                transform: rotate(180deg) translateX(vw-mobile(5.6));
+                transform: rotate(180deg) translateX(vw-mobile(6));
             }
         }
-        .swiper-button-next:hover .swiper-navigation-icon,
-        .swiper-button-next:focus-visible .swiper-navigation-icon{
-            transform: translateX(vw(7));
+        .swiper-button-next:hover::after,
+        .swiper-button-next:focus-visible::after{
+            transform: translateX(vw(8));
             @include mobile(){
-                transform: translateX(vw-mobile(5.6));
+                transform: translateX(vw-mobile(6));
             }
         }
     }
@@ -2095,25 +2099,13 @@ h3, .h2{
 
 
 
+// Text links: no underline, the text just gets lighter on hover.
 .link{
     position: relative;
-    &::after{
-        content: '';
-        position: absolute;
-        width: 100%;
-        left: 0;
-        bottom: 0;
-        height: vw(2);
-        background: $black_60;
-        transform: scaleX(1);
-        transform-origin: bottom left;
-        transition: transform 0.3s ease-in;
-    }
-    &:hover{
-        &::after{
-            transform: scaleX(0);
-            transform-origin: bottom right;
-        }
+    transition: opacity 0.3s ease;
+    &:hover,
+    &:focus-visible{
+        opacity: 0.5;
     }
 }
 
@@ -2598,26 +2590,14 @@ h3, .h2{
             }
         }
     }
-    // Email link: underline is always shown and slides out to the right on
-    // hover (back in from the left on leave), like the `.link` underline.
+    // Email link: no underline, the text just gets lighter on hover.
     .home_contact_link{
         position: relative;
         align-self: center;
-        &::after{
-            content: '';
-            position: absolute;
-            width: 100%;
-            left: 0;
-            bottom: 0;
-            height: vw(1);
-            background: currentColor;
-            transform: scaleX(1);
-            transform-origin: bottom left;
-            transition: transform 0.3s ease-in;
-        }
-        &:hover::after{
-            transform: scaleX(0);
-            transform-origin: bottom right;
+        transition: opacity 0.3s ease;
+        &:hover,
+        &:focus-visible{
+            opacity: 0.5;
         }
     }
     .home_contact_label{
@@ -2664,7 +2644,8 @@ h3, .h2{
 
 // Light theme: the menu form is drawn for a black background (white text and
 // borders), so give it dark text / borders and a black outlined pill button.
-html:not(.active) .home_contact_form{
+html:not(.active) .home_contact_form,
+html:not(.active) .contact_us .form{
     form{
         input:not([type="submit"]):not([type="checkbox"]),
         [role="combobox"],

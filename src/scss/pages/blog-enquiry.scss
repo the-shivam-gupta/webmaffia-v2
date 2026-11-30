@@ -11,13 +11,23 @@
 .blog_enquiry{
     position: sticky;
     top: 11rem;
-    overflow: visible;
+    // The card is taller than a short window, so it scrolls inside itself
+    // while it is stuck: it never grows past the visible area under the header,
+    // and the lower fields / button stay reachable.
+    max-height: calc(100vh - 13rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba($black, 0.3) transparent;
     padding: 2.4rem 2.4rem 1rem;
     color: $black;
     background: $black_4;
     @include mobile(){
         position: relative; // keeps the ::before wash contained to the card
         top: auto;
+        max-height: none; // phones: the card is part of the page flow, no inner scroll
+        overflow: visible;
         padding: 4rem 4rem 2rem;
     }
 

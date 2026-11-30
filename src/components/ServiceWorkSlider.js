@@ -52,7 +52,7 @@ export default function ServiceWorkSlider({ items, title }) {
               onClick={() => swiperRef.current?.slidePrev()}
             >
               <Arrow direction="prev" />
-              <span>View Previous</span>
+              <span>Previous</span>
             </button>
             <button
               type="button"
@@ -60,7 +60,7 @@ export default function ServiceWorkSlider({ items, title }) {
               disabled={state.end}
               onClick={() => swiperRef.current?.slideNext()}
             >
-              <span>View Next</span>
+              <span>Next</span>
               <Arrow direction="next" />
             </button>
           </div>

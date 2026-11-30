@@ -652,22 +652,12 @@ footer {
       position: relative;
       display: inline-block;
 
-      &::after {
-        content: "";
-        position: absolute;
-        bottom: vw-mobile(-1.6);
-        left: 0;
-        width: 100%;
-        height: vw-mobile(0.4);
-        background: $white;
-        transform: scaleX(0);
-        transform-origin: right center;
-        transition: transform 0.45s ease-in-out;
-      }
+      // No underline: the text just gets lighter on hover.
+      transition: opacity 0.3s ease;
 
-      &:hover::after {
-        transform: scaleX(1);
-        transform-origin: left center;
+      &:hover,
+      &:focus-visible {
+        opacity: 0.5;
       }
     }
 
@@ -1133,26 +1123,15 @@ footer {
       display: inline-block;
     }
 
+    // No underline: the text just gets lighter on hover.
     .link {
       position: relative;
       display: inline-block;
+      transition: opacity 0.3s ease;
 
-      &::after {
-        content: "";
-        position: absolute;
-        width: 100%;
-        left: 0;
-        bottom: vw(10);
-        height: vw(1);
-        background: $white;
-        transform: scaleX(0);
-        transform-origin: bottom right;
-        transition: transform 0.3s ease-in;
-      }
-
-      &:hover::after {
-        transform: scaleX(1);
-        transform-origin: bottom left;
+      &:hover,
+      &:focus-visible {
+        opacity: 0.5;
       }
     }
 
@@ -1313,27 +1292,9 @@ footer {
       opacity: 0.6;
       transition: color 0.3s ease, opacity 0.3s ease;
 
-      &::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        width: 100%;
-        height: vw(1);
-        background: $white;
-        transform: scaleX(0);
-        transform-origin: bottom right;
-        transition: transform 0.3s ease-in;
-      }
-
       &:hover {
         color: $white;
         opacity: 1;
-
-        &::after {
-          transform: scaleX(1);
-          transform-origin: bottom left;
-        }
       }
     }
 

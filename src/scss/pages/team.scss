@@ -33,6 +33,14 @@
             margin: 0 8rem;
         }
     }
+    // Space between the heading and its description (same 30px gap the other
+    // section heads use).
+    .team_pod_head .section_description{
+        margin-top: vw(30);
+        @include mobile(){
+            margin-top: vw-mobile(20);
+        }
+    }
     .team_pod_list{
         margin: 6rem 0 0;
         padding: 0;

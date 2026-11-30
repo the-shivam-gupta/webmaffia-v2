@@ -387,6 +387,36 @@
                         display: none;
                     }
                 }
+                // Links in the article text keep the `.link` underline: always
+                // shown, and on hover it slides out to the right (left to
+                // right, linear). (The rest of the site fades its links
+                // instead.) Drawn as a background line rather than a pseudo
+                // element so it also works when the link wraps onto two lines.
+                p a,
+                li a{
+                    padding-bottom: 0.2rem;
+                    background: linear-gradient($black_60, $black_60) no-repeat;
+                    background-size: 100% 0.1rem;
+                    background-position: 0 100%;
+                    -webkit-box-decoration-break: clone;
+                    box-decoration-break: clone;
+                    // Only the size animates. The anchor (left / right) flips
+                    // instantly: animating both made the line jump around.
+                    transition: background-size 0.3s linear;
+                    @include mobile(){
+                        padding-bottom: 0.6rem;
+                        background-size: 100% 0.3rem;
+                    }
+                    &:hover,
+                    &:focus-visible{
+                        opacity: 1;
+                        background-size: 0 0.1rem;
+                        background-position: 100% 100%;
+                        @include mobile(){
+                            background-size: 0 0.3rem;
+                        }
+                    }
+                }
                 h2{
                     font-size: 3.8rem;
                     font-weight: 400;
@@ -449,6 +479,12 @@
                 br{
                     display: none;
                 }
+            }
+            // Empty in the page markup: its top margin pushed the end of the
+            // article column ~30px below the divider, so the sticky sidebar
+            // card (which stops at the column's end) ran past the line.
+            .blog_info:empty{
+                display: none;
             }
             .blog_info{
                 display: flex;
