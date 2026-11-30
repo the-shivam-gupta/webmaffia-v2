@@ -390,8 +390,15 @@ html{
             .header_nav .header_nav_dropdown{
                 background: $black;
                 border-color: rgba(255, 255, 255, 0.15);
-                a:hover{
-                    background: rgba(255, 255, 255, 0.08);
+                a{
+                    color: $white;
+                    .nav_arrow{
+                        color: $white;
+                    }
+                    &:hover,
+                    &:focus-visible{
+                        color: rgba($white, 0.6);
+                    }
                 }
             }
             .logo, .menu{
@@ -817,12 +824,13 @@ html{
         .banner_content .banner_cta_secondary,
         .re_hero_copy .banner_cta_secondary{
             color: $white;
-            &::after{
-                background: rgba($white, 0.6);
+            &:hover,
+            &:focus-visible{
+                color: rgba($white, 0.6);
             }
         }
-        .banner_content .banner_cta_secondary--arrow,
-        .re_hero_copy .banner_cta_secondary--arrow{
+        .banner_content .banner_cta_secondary,
+        .re_hero_copy .banner_cta_secondary{
             .banner_cta_arrow{
                 color: $white;
             }
@@ -924,6 +932,11 @@ html.active .home_contact{
     }
 }
 
+// "Read more" on blog cards (dark theme)
+html.active .blog_read_more{
+    color: $white;
+}
+
 // Team section text (dark theme)
 html.active .team_section{
     .team_role,
@@ -1004,6 +1017,9 @@ html.active .work_slider{
 }
 html.active .work_slider_buttons button{
     color: $white;
+    &:hover:not(:disabled){
+        color: rgba($white, 0.6);
+    }
 }
 
 // "Our Other Services" pills: white name and border, and on hover the pill
@@ -1043,13 +1059,13 @@ html.active .hero_section picture:not(.detail_banner) img{
 html.active .testimonial .slide_cta{
     .swiper-button-prev,
     .swiper-button-next{
-        color: rgba($white, 0.55);
+        color: $white;
         span{
             color: inherit;
         }
         &:hover,
         &:focus-visible{
-            color: $white;
+            color: rgba($white, 0.6);
         }
     }
 }

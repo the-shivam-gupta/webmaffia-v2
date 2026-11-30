@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toggleTheme } from "@/lib/theme";
 import { openKlaviyoPopup } from "@/lib/klaviyo";
@@ -66,9 +67,27 @@ const OfficeTitle = ({ label }) => {
   );
 };
 
+// Same pointed arrow as `.services_item_link` on the home services grid.
+const NavArrow = () => (
+  <svg className="nav_arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false">
+    <path
+      d="M0 6H22.5M17 0.8L22.7 6L17 11.2"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      strokeLinejoin="miter"
+      strokeLinecap="butt"
+    />
+  </svg>
+);
+
 const Header = ({ offices = [] }) => {
   const cmsBlocks = buildOfficeBlocks(offices);
   const officeBlocks = cmsBlocks.length ? cmsBlocks : FALLBACK_OFFICE_BLOCKS;
+  const pathname = usePathname() || "";
+  // "active" when the current URL is (or is under) any of the given paths.
+  const cls = (...paths) =>
+    paths.some((p) => pathname === p || pathname.startsWith(p + "/")) ? "active" : undefined;
   const campaignsSubRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [campaignsOpen, setCampaignsOpen] = useState(false);
@@ -164,26 +183,26 @@ const Header = ({ offices = [] }) => {
         {/* Desktop-only quick links (hidden below 1025px via CSS) */}
         <nav className="header_nav" aria-label="Main">
           <div className="header_nav_item has_dropdown">
-            <Link href="/about">About Us</Link>
+            <Link href="/about" className={cls("/about", "/team")}>About Us</Link>
             <ul className="header_nav_dropdown">
               <li>
-                <Link href="/team">Team</Link>
+                <Link href="/team" className={cls("/team")}>Team<NavArrow /></Link>
               </li>
             </ul>
           </div>
           <div className="header_nav_item has_dropdown">
-            <Link href="/services">Services</Link>
+            <Link href="/services" className={cls("/services")}>Services</Link>
             <ul className="header_nav_dropdown">
               {SERVICE_LINKS.map(({ href, label }) => (
                 <li key={href}>
-                  <Link href={href}>{label}</Link>
+                  <Link href={href} className={cls(href)}>{label}<NavArrow /></Link>
                 </li>
               ))}
             </ul>
           </div>
-          <Link href="/case-study">Our Work</Link>
-          <Link href="/clients">Our Clients</Link>
-          <Link href="/blog">Blog</Link>
+          <Link href="/case-study" className={cls("/case-study")}>Our Work</Link>
+          <Link href="/clients" className={cls("/clients")}>Our Clients</Link>
+          <Link href="/blog" className={cls("/blog")}>Blog</Link>
         </nav>
 
         <div className="right_menu">

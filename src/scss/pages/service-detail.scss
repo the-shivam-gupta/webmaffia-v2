@@ -756,7 +756,7 @@
         line-height: 1;
         white-space: nowrap;
         cursor: pointer;
-        transition: opacity .3s ease;
+        transition: color .3s ease, opacity .3s ease;
         @include mobile(){
             gap: 1.6rem;
             padding: 3.2rem 0;
@@ -774,8 +774,10 @@
                 height: 4rem;
             }
         }
+        // Arrows nudge as before; the text also fades like `.services_item_link`.
         @media (hover: hover){
             &:hover:not(:disabled){
+                color: $black_60;
                 &:first-child svg{
                     transform: translateX(-.6rem) rotate(180deg);
                 }

@@ -495,6 +495,7 @@ function BlogsSection({ section, blogs }) {
                     <span>{post.date}</span>
                     <span>{post.readTime}</span>
                   </div>
+                  <span className="blog_read_more">Read more</span>
                 </div>
               </Link>
             </div>

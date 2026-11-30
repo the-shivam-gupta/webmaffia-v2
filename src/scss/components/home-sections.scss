@@ -88,6 +88,46 @@
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M0 6H22.5M17 .8L22.7 6L17 11.2' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
+// Text link with a pointed arrow after it, no underline: on hover only the text
+// fades while the arrow nudges right. Used by `.team_link` and `.blog_read_more`.
+@mixin arrow_text_link {
+    display: inline-flex;
+    align-items: center;
+    gap: vw(10);
+    margin-top: vw(24);
+    padding-bottom: vw(6);
+    color: $black;
+    font-size: vw(18);
+    font-weight: $light;
+    letter-spacing: vw(0.5);
+    line-height: 1;
+    transition: -webkit-text-fill-color 0.3s ease;
+    &::after{
+        @include pointed_arrow;
+        transition: transform 0.3s ease;
+    }
+    &:hover,
+    &:focus-visible{
+        // text-fill-color leaves the currentColor arrow at full strength.
+        -webkit-text-fill-color: color-mix(in srgb, currentColor 55%, transparent);
+        &::after{
+            transform: translateX(vw(6));
+        }
+    }
+    @include mobile(){
+        gap: vw-mobile(8);
+        margin-top: vw-mobile(16);
+        padding-bottom: vw-mobile(4.8);
+        font-size: vw-mobile(13.6);
+        &:hover,
+        &:focus-visible{
+            &::after{
+                transform: translateX(vw-mobile(4.8));
+            }
+        }
+    }
+}
+
 // Underlined, uppercase Klaviyo form styling shared by the banner form and the
 // homepage contact form. Sizes come from the --form-* custom properties.
 @mixin klaviyo_underline_form {
@@ -764,7 +804,8 @@ p{
             font-size: 3.4rem;
         }
     }
-    // Underline slides out to the right on hover, same as `.link` (blog_link).
+    // Same as `.services_item_link`: no underline, the text fades on hover and
+    // the arrow (keeps its colour) nudges right. Applies to every banner.
     .banner_cta_secondary{
         position: relative;
         display: inline-block;
@@ -772,35 +813,20 @@ p{
         font-size: vw(24);
         line-height: 1.4;
         font-weight: 400;
-        &::after{
-            content: '';
-            position: absolute;
-            width: 100%;
-            left: 0;
-            bottom: 0;
-            height: vw(1);
-            background: $black_60;
-            transform: scaleX(1);
-            transform-origin: bottom left;
-            transition: transform 0.3s ease-in;
-        }
-        &:hover::after{
-            transform: scaleX(0);
-            transform-origin: bottom right;
-        }
-        @include mobile(){
-            font-size: vw-mobile(16.8);
-            &::after{
-                height: vw-mobile(0.8);
-            }
-        }
-    }
-    // Text keeps the normal secondary-link look (size, underline); only the
-    // pointed arrow from `.services_item_link` is added, nudging right on hover.
-    .banner_cta_secondary--arrow{
+        transition: color 0.3s ease;
         &::after{
             display: none;
         }
+        &:hover,
+        &:focus-visible{
+            color: $black_60;
+        }
+        @include mobile(){
+            font-size: vw-mobile(16.8);
+        }
+    }
+    .banner_cta_secondary,
+    .banner_cta_secondary--arrow{
         .banner_cta_arrow{
             display: inline-block;
             width: 1em;
@@ -1730,12 +1756,13 @@ h2, .sub_heading{
                 color: inherit;
             }
         }
-        // Muted by default, full black on hover with the chevron nudging in
-        // its direction (underline comes from `.home_wrapper .cta_text`).
+        // Swiper chevrons kept (nudge in their direction on hover). Hover also
+        // fades the text like `.services_item_link`.
         .swiper-button-prev,
         .swiper-button-next{
             // Own colour change only: ignore the shared "View All" text fade.
             -webkit-text-fill-color: currentColor;
+            color: $black;
             transition: color 0.3s ease;
             span{
                 color: inherit;
@@ -1745,7 +1772,7 @@ h2, .sub_heading{
             }
             &:hover,
             &:focus-visible{
-                color: $black;
+                color: $black_60;
                 -webkit-text-fill-color: currentColor;
             }
         }
@@ -2428,6 +2455,7 @@ h3, .h2{
             filter: grayscale(0);
         }
         .home_blogs_excerpt{
+            font-size: 2rem;
             margin: 0;
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -2765,40 +2793,27 @@ html:not(.active) .home_contact_form{
     // "View Profile" under the name: no underline. On hover only the text fades
     // while the arrow after the label nudges to the right.
     .team_link{
-        display: inline-flex;
-        align-items: center;
-        gap: vw(10);
-        margin-top: vw(24);
-        padding-bottom: vw(6);
-        color: $black;
-        font-size: vw(18);
-        font-weight: $light;
-        letter-spacing: vw(0.5);
-        line-height: 1;
-        transition: -webkit-text-fill-color 0.3s ease;
-        &::after{
-            @include pointed_arrow;
-            transition: transform 0.3s ease;
-        }
-        &:hover,
-        &:focus-visible{
-            // text-fill-color leaves the currentColor arrow at full strength.
-            -webkit-text-fill-color: color-mix(in srgb, currentColor 55%, transparent);
-            &::after{
-                transform: translateX(vw(6));
-            }
-        }
+        @include arrow_text_link;
+    }
+}
+
+// "Read more" on every blog card (blog page, home `.other_blogs`, related posts):
+// same look as `.team_link`. The hover also fires when the whole card is hovered.
+.blog_read_more{
+    @include arrow_text_link;
+    // sits under the date row; a little more room than the team link
+    margin-top: vw(30);
+    @include mobile(){
+        margin-top: vw-mobile(20);
+    }
+}
+a:hover .blog_read_more,
+a:focus-visible .blog_read_more{
+    -webkit-text-fill-color: color-mix(in srgb, currentColor 55%, transparent);
+    &::after{
+        transform: translateX(vw(6));
         @include mobile(){
-            gap: vw-mobile(8);
-            margin-top: vw-mobile(16);
-            padding-bottom: vw-mobile(4.8);
-            font-size: vw-mobile(13.6);
-            &:hover,
-            &:focus-visible{
-                &::after{
-                    transform: translateX(vw-mobile(4.8));
-                }
-            }
+            transform: translateX(vw-mobile(4.8));
         }
     }
 }
