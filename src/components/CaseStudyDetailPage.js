@@ -6,6 +6,7 @@ import DomainLinkText from "@/components/DomainLinkText";
 import CaseStudyCreativeSection from "@/components/CaseStudyCreativeSection";
 import CaseStudySeoSection from "@/components/CaseStudySeoSection";
 import ContactFormSection from "@/components/ContactFormSection";
+import CaseStudyVideo from "@/components/CaseStudyVideo";
 import {
   isRichTextDescription,
   isSolutionBlock,
@@ -127,7 +128,9 @@ function ContentBlockSection({
   );
 }
 
-export default function CaseStudyDetailPage({ caseStudy }) {
+// `video` ({ src, title, label }) is resolved on the server from the Strapi
+// media ID (see `getCaseStudyVideo`); null for case studies without one.
+export default function CaseStudyDetailPage({ caseStudy, video = null }) {
   const {
     slug,
     banner,
@@ -140,7 +143,18 @@ export default function CaseStudyDetailPage({ caseStudy }) {
   return (
     <main className="wrapper">
       <div className="ml-setter case_study_detail">
-        {banner ? <Banner data={banner} /> : null}
+        {banner ? (
+          <Banner
+            // With a summary video, it sits where the description was.
+            data={
+              video
+                ? { ...banner, description: undefined, descriptions: undefined }
+                : banner
+            }
+          >
+            {video ? <CaseStudyVideo {...video} /> : null}
+          </Banner>
+        ) : null}
 
         {contentBlocks.length > 0 || showcase ? (
           <div className="case_study_container">

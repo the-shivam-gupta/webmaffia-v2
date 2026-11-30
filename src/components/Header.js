@@ -69,10 +69,8 @@ const OfficeTitle = ({ label }) => {
 const Header = ({ offices = [] }) => {
   const cmsBlocks = buildOfficeBlocks(offices);
   const officeBlocks = cmsBlocks.length ? cmsBlocks : FALLBACK_OFFICE_BLOCKS;
-  const servicesSubRef = useRef(null);
   const campaignsSubRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const [campaignsOpen, setCampaignsOpen] = useState(false);
 
   useEffect(() => {
@@ -89,7 +87,6 @@ const Header = ({ offices = [] }) => {
     e.preventDefault();
     setMenuOpen(true);
     if (window.matchMedia("(max-width: 540px)").matches) {
-      setServicesOpen(true);
       setCampaignsOpen(true);
     }
   };
@@ -97,51 +94,30 @@ const Header = ({ offices = [] }) => {
   const closeMenu = (e) => {
     e.preventDefault();
     setMenuOpen(false);
-    setServicesOpen(false);
     setCampaignsOpen(false);
-  };
-
-  const setServicesSubmenuOpen = (open) => {
-    setServicesOpen(open);
   };
 
   const isMobileMenu = () =>
     window.matchMedia("(max-width: 540px)").matches;
 
   const handleSubmenuParentClick = (e, menu) => {
+    // Services is a plain link and its sub-links stay open; only Campaigns toggles.
+    if (menu === "services") {
+      setMenuOpen(false);
+      return;
+    }
+
     if (menu === "campaigns") {
       e.preventDefault();
     }
 
     if (isMobileMenu()) {
       e.preventDefault();
-      if (menu === "services") {
-        setServicesOpen((open) => !open);
-      } else {
-        setCampaignsOpen((open) => !open);
-      }
+      setCampaignsOpen((open) => !open);
       return;
     }
 
     setMenuOpen(false);
-  };
-
-  const toggleServicesSubmenu = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setServicesOpen((open) => !open);
-  };
-
-  const handleServicesMouseEnter = () => {
-    if (window.matchMedia("(min-width: 541px)").matches) {
-      setServicesSubmenuOpen(true);
-    }
-  };
-
-  const handleServicesMouseLeave = () => {
-    if (window.matchMedia("(min-width: 541px)").matches) {
-      setServicesSubmenuOpen(false);
-    }
   };
 
   const setCampaignsSubmenuOpen = (open) => {
@@ -277,10 +253,8 @@ const Header = ({ offices = [] }) => {
             </div>
 
             <div
-              className={`menu_link menu_btn${servicesOpen ? " active" : ""}`}
+              className="menu_link menu_btn active"
               data-number="02"
-              onMouseEnter={handleServicesMouseEnter}
-              onMouseLeave={handleServicesMouseLeave}
             >
               <Link
                 href="/services"
@@ -289,15 +263,7 @@ const Header = ({ offices = [] }) => {
                 Services
               </Link>
 
-              <button
-                type="button"
-                className="menu_btn_toggle"
-                aria-expanded={servicesOpen}
-                aria-label={servicesOpen ? "Close services menu" : "Open services menu"}
-                onClick={toggleServicesSubmenu}
-              />
-
-              <div className="sub_menu_content" ref={servicesSubRef}>
+              <div className="sub_menu_content">
                 <ul className="sub_menu">
                   {[
                     { href: "/services/digital-strategy", label: "Digital Strategy" },
@@ -366,24 +332,30 @@ const Header = ({ offices = [] }) => {
             </div>
 
             <div className="menu_link" data-number="05">
+              <Link href="/awards" onClick={() => setMenuOpen(false)}>
+                Awards
+              </Link>
+            </div>
+
+            <div className="menu_link" data-number="06">
               <Link href="/team" onClick={() => setMenuOpen(false)}>
                 Team
               </Link>
             </div>
 
-            <div className="menu_link" data-number="06">
+            <div className="menu_link" data-number="07">
               <Link href="/blog" onClick={() => setMenuOpen(false)}>
                 Blog
               </Link>
             </div>
 
-            <div className="menu_link" data-number="07">
+            <div className="menu_link" data-number="08">
               <Link href="/career" onClick={() => setMenuOpen(false)}>
                 Career
               </Link>
             </div>
 
-            <div className="menu_link" data-number="08">
+            <div className="menu_link" data-number="09">
               <Link href="/contact" onClick={() => setMenuOpen(false)}>
                 Contact
               </Link>

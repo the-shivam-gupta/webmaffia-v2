@@ -1,0 +1,309 @@
+// Case-study summary video (CaseStudyVideo): a card in the hero, in the page
+// flow where the description used to be. The card is a video frame over a
+// solid caption bar; clicking it opens the video centred in a lightbox, with
+// sound. Desktop sizes use vw(); the phone block uses px / the mobile mixin.
+.cs_video_inline {
+  position: relative;
+  width: vw(420);
+  max-width: 100%;
+  margin-top: vw(40);
+
+  .cs_video_card_frame {
+    max-height: vw(300);
+  }
+
+  @include mobile() {
+    width: min(260px, 70vw);
+    margin-top: 20px;
+
+    .cs_video_card_frame {
+      max-height: 200px;
+    }
+  }
+}
+
+.cs_video_card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #0c0c0e;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 0.1rem rgba(0, 0, 0, 0.12),
+    0 1rem 3rem rgba(0, 0, 0, 0.22),
+    0 0.2rem 0.6rem rgba(0, 0, 0, 0.12);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-0.4rem);
+    box-shadow:
+      0 0 0 0.1rem rgba(0, 0, 0, 0.16),
+      0 1.8rem 4.4rem rgba(0, 0, 0, 0.3),
+      0 0.4rem 1rem rgba(0, 0, 0, 0.16);
+  }
+
+  &:focus-visible {
+    outline: 0.2rem solid #fff;
+    outline-offset: 0.3rem;
+  }
+
+  @include mobile() {
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.12),
+      0 8px 22px rgba(0, 0, 0, 0.24);
+  }
+}
+
+// The video itself: no overlay, no tint.
+.cs_video_card_frame {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--cs-video-ratio, 16 / 9);
+  max-height: 30rem;
+  overflow: hidden;
+  background: #1a1a1d;
+}
+
+.cs_video_card_media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+// Black disc with a white ring: reads on white, light and dark frames alike.
+.cs_video_card_play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 5.2rem;
+  height: 5.2rem;
+  margin: -2.6rem 0 0 -2.6rem;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  box-shadow: 0 0.8rem 2.2rem rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+  svg {
+    width: 2.2rem;
+    height: 2.2rem;
+    margin-left: 0.3rem;
+  }
+
+  @include mobile() {
+    width: 38px;
+    height: 38px;
+    margin: -19px 0 0 -19px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+
+    svg {
+      width: 16px;
+      height: 16px;
+      margin-left: 2px;
+    }
+  }
+}
+
+.cs_video_card:hover .cs_video_card_play {
+  transform: scale(1.1);
+}
+
+// Solid caption bar under the video.
+.cs_video_card_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  background: #0c0c0e;
+
+  @include mobile() {
+    gap: 5px;
+    padding: 9px 8px;
+  }
+}
+
+.cs_video_card_label {
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  // The bar is narrow on a phone: the label and the duration tag both shrink
+  // so they fit side by side (the label gets an ellipsis as a last resort).
+  @include mobile() {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 8px;
+    letter-spacing: 0.05em;
+  }
+}
+
+.cs_video_card_time {
+  flex: none;
+  padding: 0.4rem 0.7rem;
+  border: 0.1rem solid rgba(255, 255, 255, 0.28);
+  font-size: 1.1rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.8);
+  font-variant-numeric: tabular-nums;
+
+  @include mobile() {
+    padding: 2px 4px;
+    border-width: 1px;
+    font-size: 8px;
+    letter-spacing: 0.02em;
+  }
+}
+
+// Lightbox
+.cs_video_modal {
+  position: fixed;
+  inset: 0;
+  // Above the site header, its menu overlay and the floating widgets, so the
+  // dimmed backdrop covers the whole page.
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: 3rem;
+  background: rgba(8, 8, 10, 0.82);
+  -webkit-backdrop-filter: blur(1.2rem);
+  backdrop-filter: blur(1.2rem);
+  animation: cs_video_fade 0.3s ease both;
+
+  @include mobile() {
+    padding: 16px;
+  }
+}
+
+.cs_video_modal_inner {
+  position: relative;
+  // A compact player: at most ~60% of the viewport width / 62% of its height,
+  // whatever the video's shape.
+  width: min(60vw, calc(62vh * var(--cs-video-ratio, 1.7778)), 90rem);
+  aspect-ratio: var(--cs-video-ratio, 16 / 9);
+  border-radius: 0;
+  background: #000;
+  box-shadow: 0 3rem 8rem rgba(0, 0, 0, 0.6);
+  animation: cs_video_pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @include mobile() {
+    width: min(100%, calc(72vh * var(--cs-video-ratio, 1.7778)));
+    max-height: 72vh;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.cs_video_modal_media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #000;
+  object-fit: contain;
+}
+
+.cs_video_modal_close {
+  position: absolute;
+  top: -1.6rem;
+  right: -1.6rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0 0 0.3rem;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  font-size: 3rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0.6rem 2rem rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: scale(1.08);
+  }
+
+  // Inside the video's top-right corner (not hanging outside it), so it can
+  // never be cut off by the screen edge.
+  @include mobile() {
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    padding: 0 0 2px;
+    font-size: 26px;
+  }
+}
+
+@keyframes cs_video_fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cs_video_pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(1.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs_video_modal,
+  .cs_video_modal_inner {
+    animation: none;
+  }
+}
+
+// Dark mode (html.active). The card and lightbox are dark in both themes, so
+// only the edges change: a faint light ring so the card doesn't melt into a
+// dark hero, and a matching ring on the lightbox frame.
+html.active {
+  .cs_video_card {
+    box-shadow:
+      0 0 0 0.1rem rgba(255, 255, 255, 0.16),
+      0 1rem 3rem rgba(0, 0, 0, 0.5),
+      0 0.2rem 0.6rem rgba(0, 0, 0, 0.3);
+
+    &:hover,
+    &:focus-visible {
+      box-shadow:
+        0 0 0 0.1rem rgba(255, 255, 255, 0.28),
+        0 1.8rem 4.4rem rgba(0, 0, 0, 0.6),
+        0 0.4rem 1rem rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  .cs_video_modal_inner {
+    box-shadow:
+      0 0 0 0.1rem rgba(255, 255, 255, 0.14),
+      0 3rem 8rem rgba(0, 0, 0, 0.7);
+  }
+}

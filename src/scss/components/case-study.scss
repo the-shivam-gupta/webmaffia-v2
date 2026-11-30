@@ -356,10 +356,11 @@
   }
 
   .detail_challenge {
-    margin: 8rem 0 16.5rem;
+    // Section gap in line with the rest of the site (~8-10rem).
+    margin: 4rem 0 10rem;
 
     @include mobile() {
-      margin-bottom: 15rem;
+      margin-bottom: 10rem;
       gap: 10rem;
     }
 

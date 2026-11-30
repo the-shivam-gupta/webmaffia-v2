@@ -496,7 +496,8 @@ export default async function ServiceDetailPage({ config, breadcrumbs }) {
     imagePosition: "right",
     priority: true,
     cta: hero.cta,
-    secondaryCta: hero.secondaryCta,
+    // Same pointed-arrow secondary link as the homepage "See the work".
+    secondaryCta: hero.secondaryCta ? { ...hero.secondaryCta, arrow: true } : hero.secondaryCta,
     subheading: {
       enabled: true,
       text: hero.subtitle,

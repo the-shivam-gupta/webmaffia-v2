@@ -354,6 +354,13 @@ header{
                 top: 0;
                 left: 0;
                 text-align: left;
+                transition: color 0.3s ease;
+            }
+            // Hovering a row's title: the number and the title both shift to the
+            // same soft white (the sub-links below don't trigger it).
+            &:has(> a:hover)::before,
+            &:has(> button:not(.menu_btn_toggle):hover)::before{
+                color: $white_60;
             }
             &>a,
             &>button:not(.menu_btn_toggle){
@@ -368,10 +375,10 @@ header{
                 font-family: inherit;
                 letter-spacing: inherit;
                 text-decoration: none;
-                // No strike-through line on hover: the item just fades.
-                transition: opacity 0.3s ease;
+                // No strike-through line on hover: the title changes colour.
+                transition: color 0.3s ease;
                 &:hover{
-                    opacity: 0.6;
+                    color: $white_60;
                 }
             }
             .menu_btn_toggle{
@@ -426,23 +433,11 @@ header{
                             position: relative;
                             display: inline-block;
                             color: $white_60;
-                            &::after{
-                                content: '';
-                                position: absolute;
-                                width: 105%;
-                                left: -0.3rem;
-                                bottom: 43%;
-                                height: 0.15rem;
-                                background: $white_60;
-                                transform: scaleX(0);
-                                transform-origin: bottom right;
-                                transition: transform 0.3s ease-in;
-                            }
-                            &:hover{
-                                &::after{
-                                    transform: scaleX(1);
-                                    transform-origin: bottom left;
-                                }
+                            transition: color 0.3s ease;
+                            // Hover: link just brightens to full white.
+                            &:hover,
+                            &:focus-visible{
+                                color: $white;
                             }
                         }
                     }
@@ -499,11 +494,11 @@ header{
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             align-items: start;
-            gap: 6rem 5rem;
+            gap: 6rem 10rem;
             width: 100%;
             margin-left: 0;
             @include mobile(){
-                gap: 6rem 3rem;
+                gap: 6rem 6rem;
                 .country_region{
                     width: 100%;
                     margin: 0;
@@ -556,7 +551,7 @@ header{
                 font-size: 3.6rem;
             }
             .country_container{
-                gap: 5rem 4rem;
+                gap: 5rem 8rem;
             }
             .country_region address a,
             .contact_info a{
@@ -989,7 +984,7 @@ html.active .lang_switcher{
         }
     }
     html .menu_wrapper .country_container{
-        gap: calc(var(--u) * 5) calc(var(--u) * 3.5);
+        gap: calc(var(--u) * 5) calc(var(--u) * 7);
     }
     html .menu_wrapper .region_text{
         font-size: calc(var(--u) * 2.9);
