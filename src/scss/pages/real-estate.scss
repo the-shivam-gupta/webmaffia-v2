@@ -584,57 +584,43 @@ $re_gap_mobile: 28rem;
         }
         li{
             display: flex;
-            align-items: center;
+            align-items: flex-start;
+            line-height: 1.4;
             gap: 1.2rem;
             font-size: 2rem;
             @include mobile(){
                 font-size: 3.2rem;
                 gap: 2rem;
             }
+            // tick sits at the start, centred on the first line of text
+            // (line box 2.8rem - 1.8rem tick = .5rem; mobile 4.48rem - 2.8rem)
+            .re_tick{
+                margin-top: .5rem;
+                @include mobile(){
+                    margin-top: .84rem;
+                }
+            }
         }
     }
 
-    // ---------- security panel ----------
+    // ---------- security block ----------
+    // Plain section like ".re_block": heading, lead paragraph, then the tick
+    // list in the same 3-column grid. No panel / border; text colours follow
+    // --re-ink so light / dark need no extra rule.
     .re_security{
-        display: grid;
-        grid-template-columns: auto 1fr 1fr;
-        align-items: start;
-        gap: 3rem;
         margin-bottom: $re_gap;
-        padding: 4rem;
-        background: var(--re-panel);
-        @include tablet(){
-            grid-template-columns: auto 1fr;
-        }
         @include mobile(){
-            grid-template-columns: 1fr;
-            gap: 5rem;
             margin-bottom: $re_gap_mobile;
-            padding: 6rem 5rem;
         }
-        h2{
-            font-size: 3.8rem;
-            @include mobile(){
-                font-size: 6rem;
-            }
+        > svg{
+            display: none;
         }
         p{
-            margin-top: 1.2rem;
-            max-width: 46rem;
+            max-width: 78rem;
+            margin-top: 2.4rem;
             @include mobile(){
                 max-width: none;
-            }
-            font-size: 2rem;
-            @include mobile(){
-                font-size: 3.2rem;
-            }
-        }
-        .re_checks{
-            grid-template-columns: 1fr;
-            margin-top: 0;
-            gap: 1.2rem;
-            @include tablet(){
-                grid-column: 1 / -1;
+                margin-top: 4rem;
             }
         }
     }

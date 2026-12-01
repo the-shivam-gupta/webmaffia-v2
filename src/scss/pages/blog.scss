@@ -824,12 +824,26 @@ html.active .blog_listing .blog_about{
 
 // The search now sits under the title (and intro), left-aligned to the same
 // column as the intro text instead of centred.
-.blog_listing .blog_search_wrap .blog_search{
-    max-width: 96rem;
-    margin: 0 0 6rem;
-    @include mobile(){
+.blog_listing .blog_search_wrap{
+    // same column split as ".blog_top" so the search is exactly as wide as the
+    // left banner (".main_blog")
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 60rem;
+    gap: 10rem;
+    @media all and (max-width: 1200px){
+        grid-template-columns: minmax(0, 1fr) 36rem;
+        gap: 4rem;
+    }
+    @media all and (max-width: 900px){
+        grid-template-columns: 1fr;
+        gap: 8rem;
+    }
+    .blog_search{
         max-width: none;
-        margin-bottom: 9rem;
+        margin: 0 0 6rem;
+        @include mobile(){
+            margin-bottom: 9rem;
+        }
     }
 }
 
@@ -858,7 +872,7 @@ html.active .blog_listing .blog_about{
         padding: .6rem .8rem .6rem 1.8rem;
         background: $white;
         border: .1rem solid $black_10;
-        border-radius: 2rem;
+        border-radius: 99.9rem;
         transition: border-color .3s ease, box-shadow .3s ease;
         @include mobile(){
             padding: 1.2rem 1.4rem 1.2rem 3rem;
@@ -934,7 +948,7 @@ html.active .blog_listing .blog_about{
             color: $black;
             background: $white;
             border: .1rem solid $black_10;
-            border-radius: 2rem;
+            border-radius: 99.9rem;
             cursor: pointer;
             transition: border-color .3s ease;
             &:hover{
@@ -1017,7 +1031,7 @@ html.active .blog_listing .blog_about{
         color: $white;
         background: $black;
         border: 0;
-        border-radius: 2rem;
+        border-radius: 99.9rem;
         @include mobile(){
             padding: 2rem 4.4rem;
             font-size: 3rem;
