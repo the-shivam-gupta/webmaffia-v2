@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 // Homepage FAQ: heading on the left, single-open accordion on the right.
 // Items are { id, question, answer } (see src/lib/faqs.js).
@@ -13,7 +13,14 @@ export default function HomeFaq({ tagline, title, items }) {
     <section data-section="faqs" className="home_faqs">
       <div className="home_faqs_head">
         {tagline ? <h2 className="sub_title">{tagline}</h2> : null}
-        {title ? <div className="sub_heading">{title}</div> : null}
+        {title ? <div className="sub_heading">
+            {title.split("\n").map((line, index) => (
+              <Fragment key={index}>
+                {index > 0 ? <br /> : null}
+                {line}
+              </Fragment>
+            ))}
+          </div> : null}
       </div>
       <div className="home_faqs_list">
         {items.map((faq, index) => {

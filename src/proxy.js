@@ -96,11 +96,6 @@ async function getRedirectsMap() {
     return inFlightFetch;
 }
 
-// Blog + author are the only localized sections. English keeps the unprefixed
-// URL (served internally from /en/...); other locales use /<lang>/....
-const LOCALIZED_SECTION = /^\/(blog|author)(\/.*)?$/;
-const EN_PREFIXED_SECTION = /^\/en\/(blog|author)(\/.*)?$/;
-
 export async function proxy(request) {
     const { pathname } = request.nextUrl;
 
@@ -114,21 +109,6 @@ export async function proxy(request) {
             : new URL(match.destination, request.url);
 
         return NextResponse.redirect(destination, match.permanent ? 308 : 307);
-    }
-
-    // 2. /en/blog... is not a public URL: send it to the single canonical,
-    //    unprefixed English URL.
-    if (EN_PREFIXED_SECTION.test(pathname)) {
-        const url = request.nextUrl.clone();
-        url.pathname = normalizePath(pathname.slice("/en".length));
-        return NextResponse.redirect(url, 308);
-    }
-
-    // 3. Unprefixed blog/author paths are English: rewrite internally (no redirect).
-    if (LOCALIZED_SECTION.test(pathname)) {
-        const url = request.nextUrl.clone();
-        url.pathname = `/en${normalizePath(pathname)}`;
-        return NextResponse.rewrite(url);
     }
 
     return NextResponse.next();

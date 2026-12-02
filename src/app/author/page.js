@@ -1,22 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
-import { buildLocalizedAlternates } from "@/lib/blog-seo";
+import { buildAlternates } from "@/lib/blog-seo";
 import { t } from "@/lib/dictionaries";
-import { isLocale, localizePath } from "@/lib/i18n";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 import { getAuthors } from "@/lib/strapiPage";
 
-export async function generateMetadata({ params }) {
-    const { lang } = await params;
-    if (!isLocale(lang)) return {};
-
+export function generateMetadata() {
     return {
-        title: t(lang, "meta.authors.title"),
-        description: t(lang, "meta.authors.description"),
-        // Authors are not translated in Strapi, so non-English URLs canonicalise to English.
-        alternates: buildLocalizedAlternates({ lang, path: "/author", isFallback: true }),
+        title: t("meta.authors.title"),
+        description: t("meta.authors.description"),
+        alternates: buildAlternates({ path: "/author" }),
         robots: {
             index: false,
             follow: false,
@@ -33,16 +27,13 @@ function getInitials(name) {
         .join("");
 }
 
-export default async function AuthorsPage({ params }) {
-    const { lang } = await params;
-    if (!isLocale(lang)) notFound();
-
+export default async function AuthorsPage() {
     // Authors with no published articles are not listed.
     const authors = (await getAuthors()).filter((author) => author.blogs.length > 0);
 
     const breadcrumbSchema = buildBreadcrumbSchema([
-        { name: t(lang, "breadcrumb.home"), path: "/" },
-        { name: t(lang, "breadcrumb.authors"), path: localizePath(lang, "/author") },
+        { name: t("breadcrumb.home"), path: "/" },
+        { name: t("breadcrumb.authors"), path: "/author" },
     ]);
 
     return (
@@ -50,8 +41,8 @@ export default async function AuthorsPage({ params }) {
             <JsonLd data={breadcrumbSchema} />
             <div className="author_page">
                 <section className="author_list_hero">
-                    <span className="author_label">{t(lang, "author.listLabel")}</span>
-                    <h1>{t(lang, "author.listTitle")}</h1>
+                    <span className="author_label">{t("author.listLabel")}</span>
+                    <h1>{t("author.listTitle")}</h1>
                 </section>
 
                 <section className="author_grid">
@@ -62,7 +53,7 @@ export default async function AuthorsPage({ params }) {
                         return (
                             <Link
                                 key={author.id}
-                                href={localizePath(lang, `/author/${author.slug}`)}
+                                href={`/author/${author.slug}`}
                                 className="author_card"
                             >
                                 <div className="author_avatar">
@@ -85,7 +76,7 @@ export default async function AuthorsPage({ params }) {
                                     ) : null}
                                     <span className="blog_read_more">
                                         {count}{" "}
-                                        {t(lang, count === 1 ? "author.articleOneUpper" : "author.articleManyUpper")}
+                                        {t(count === 1 ? "author.articleOneUpper" : "author.articleManyUpper")}
                                     </span>
                                 </div>
                             </Link>

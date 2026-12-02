@@ -2,11 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import BlogCategorySelect from "@/components/BlogCategorySelect";
-import { localizePath } from "@/lib/i18n";
 
-export default function BlogSearch({ defaultValue = "", category = "", categories = [], lang = "en" }) {
+export default function BlogSearch({ defaultValue = "", category = "", categories = [] }) {
   const router = useRouter();
-  const blogPath = localizePath(lang, "/blog");
+  const blogPath = "/blog";
 
   // A plain GET form sends every field, even empty ones, which leaves URLs
   // like /blog?q=&category= after picking "All categories". Build the URL here
@@ -14,6 +13,11 @@ export default function BlogSearch({ defaultValue = "", category = "", categorie
   const handleSubmit = (event) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    // The Search button / Enter (they carry a submitter) do nothing while the
+    // field is empty. The category dropdown submits without a submitter, so
+    // picking a category (or "All categories") still navigates.
+    const isEmptySearch = !String(data.get("q") ?? "").trim();
+    if (event.nativeEvent.submitter && isEmptySearch) return;
     const params = new URLSearchParams();
     for (const name of ["q", "category"]) {
       const value = String(data.get(name) ?? "").trim();

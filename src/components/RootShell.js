@@ -32,7 +32,7 @@ export const siteMetadata = {
   },
 };
 
-export default async function RootShell({ lang = "en", dir = "ltr", children }) {
+export default async function RootShell({ children }) {
   const footerData = await getFooter();
   const googleReviews = await getGoogleReviews();
 
@@ -45,7 +45,7 @@ export default async function RootShell({ lang = "en", dir = "ltr", children }) 
   }
 
   return (
-    <html lang={lang} dir={dir} className={albertSans.variable} suppressHydrationWarning>
+    <html lang="en" dir="ltr" className={albertSans.variable} suppressHydrationWarning>
       <head>
         {/* Klaviyo builds its API address from the page's protocol, so on a
             plain-http page (localhost) its calls go to http://a.klaviyo.com,

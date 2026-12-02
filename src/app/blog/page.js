@@ -1,21 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import BlogListItem from "@/components/BlogListItem";
 import BlogSearch from "@/components/BlogSearch";
 import BlogPagination from "@/components/BlogPagination";
 import HomeFaq from "@/components/HomeFaq";
 import JsonLd from "@/components/JsonLd";
-import { buildLocalizedAlternates, localesWithPosts } from "@/lib/blog-seo";
+import { buildAlternates } from "@/lib/blog-seo";
 import { t } from "@/lib/dictionaries";
-import { isLocale, localizePath } from "@/lib/i18n";
 import {
   categorySlug,
   formatBlogDate,
   getAllBlogCategories,
   getBlogCategories,
-  getBlogsByLocale,
-  getBlogWithMeta,
+  getBlog,
   getStrapiImageUrl,
   parseBlogDate,
 } from "@/lib/strapiPage";
@@ -69,19 +66,13 @@ function newestPostDate(post) {
 
 // /blog?category=<slug> gets its own tab title, description and canonical URL.
 // Without a (valid) category the layout's default metadata applies.
-export async function generateMetadata({ params, searchParams }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-
+export async function generateMetadata({ searchParams }) {
   const { category, q } = await searchParams;
   // Search results are thin, duplicate-prone pages: keep them out of the index
   const isSearch = typeof q === "string" && q.trim() !== "";
   const robots = isSearch ? { robots: { index: false, follow: true } } : {};
 
-  const [{ posts: blogs, isFallback }, postsByLocale] = await Promise.all([
-    getBlogWithMeta(lang),
-    getBlogsByLocale(),
-  ]);
+  const blogs = await getBlog();
 
   if (category) {
     const match = blogs
@@ -94,7 +85,7 @@ export async function generateMetadata({ params, searchParams }) {
         title: `${match.title} Articles | Webmaffia`,
         description: `Read the latest ${match.title} articles, guides and insights from the Webmaffia team.`,
         alternates: {
-          canonical: `${SITE_URL}${localizePath(lang, "/blog")}?category=${match.slug}`,
+          canonical: `${SITE_URL}/blog?category=${match.slug}`,
         },
       };
     }
@@ -103,26 +94,18 @@ export async function generateMetadata({ params, searchParams }) {
 
   return {
     ...robots,
-    alternates: buildLocalizedAlternates({
-      lang,
-      path: "/blog",
-      isFallback,
-      availableLocales: localesWithPosts(postsByLocale),
-    }),
+    alternates: buildAlternates({ path: "/blog" }),
   };
 }
 
-export default async function BlogPage({ params, searchParams }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
+export default async function BlogPage({ searchParams }) {
+  const blogs = await getBlog();
+  const allCategories = await getAllBlogCategories();
 
-  const { posts: blogs } = await getBlogWithMeta(lang);
-  const allCategories = await getAllBlogCategories(lang);
-
-  const blogPath = localizePath(lang, "/blog");
+  const blogPath = "/blog";
   const breadcrumbSchema = buildBreadcrumbSchema([
-    { name: t(lang, "breadcrumb.home"), path: "/" },
-    { name: t(lang, "breadcrumb.blog"), path: blogPath },
+    { name: t("breadcrumb.home"), path: "/" },
+    { name: t("breadcrumb.blog"), path: blogPath },
   ]);
 
   const { page, category, q } = await searchParams;
@@ -134,7 +117,7 @@ export default async function BlogPage({ params, searchParams }) {
   const blogSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: t(lang, "meta.blog.title"),
+    name: t("meta.blog.title"),
     url: `${SITE_URL}${blogPath}`,
     ...(newest ? { dateModified: newest.iso } : {}),
     publisher: { "@type": "Organization", name: "Webmaffia", url: `${SITE_URL}/` },
@@ -163,10 +146,9 @@ export default async function BlogPage({ params, searchParams }) {
     : [];
   const isFiltered = Boolean(activeCategory || query);
 
-  // The intro and terms are English copy, so other languages skip them; they
-  // sit on the first page of the unfiltered listing only.
+  // The intro and terms sit on the first page of the unfiltered listing only.
   const showIntro =
-    lang === "en" && !isFiltered && (Number.parseInt(page, 10) || 1) === 1;
+    !isFiltered && (Number.parseInt(page, 10) || 1) === 1;
 
   // Real questions the listing leaves unanswered (English copy, first page of
   // the unfiltered listing only, like the intro). Also feeds the FAQPage schema.
@@ -205,7 +187,7 @@ export default async function BlogPage({ params, searchParams }) {
 
   const featuredBlog = isFiltered ? null : blogs[0];
   const featuredHref = featuredBlog
-    ? localizePath(lang, `/blog/${featuredBlog.slug}`)
+    ? `/blog/${featuredBlog.slug}`
     : blogPath;
   const featuredCategory = featuredBlog ? getBlogCategories(featuredBlog)[0] : null;
   const recommendedBlogs = isFiltered ? [] : blogs.slice(1, 5);
@@ -269,7 +251,7 @@ export default async function BlogPage({ params, searchParams }) {
               defaultValue={query}
               category={activeCategory?.slug}
               categories={allCategories}
-              lang={lang}
+             
             />
           </div>
           {query ? (
@@ -315,7 +297,7 @@ export default async function BlogPage({ params, searchParams }) {
                 <div className="main_blog_image">
                   <Image
                     src={getStrapiImageUrl(featuredBlog.image)}
-                    alt={featuredBlog.image?.alternativeText || featuredBlog.heading || t(lang, "blog.featuredAlt")}
+                    alt={featuredBlog.image?.alternativeText || featuredBlog.heading || t("blog.featuredAlt")}
                     fill
                     sizes="(max-width: 900px) 100vw, 67rem"
                     className="main_blog_img"
@@ -346,13 +328,13 @@ export default async function BlogPage({ params, searchParams }) {
                 {recommendedBlogs.map((blog) => (
                   <Link
                     key={blog.id}
-                    href={localizePath(lang, `/blog/${blog.slug}`)}
+                    href={`/blog/${blog.slug}`}
                     className="recommended_item"
                   >
                     <div className="recommended_image">
                       <Image
                         src={getStrapiImageUrl(blog.image)}
-                        alt={blog.image?.alternativeText || blog.heading || t(lang, "blog.postAlt")}
+                        alt={blog.image?.alternativeText || blog.heading || t("blog.postAlt")}
                         fill
                         sizes="(max-width: 900px) 40vw, 18rem"
                         className="recommended_img"
@@ -377,7 +359,7 @@ export default async function BlogPage({ params, searchParams }) {
               <BlogListItem
               key={blog.id}
               post={blog}
-              lang={lang}
+             
                />
             ))}
           </div>
@@ -393,7 +375,7 @@ export default async function BlogPage({ params, searchParams }) {
             totalPages={totalPages}
             category={activeCategory?.slug}
             query={query}
-            lang={lang}
+           
           />
         </section>
 
@@ -415,7 +397,7 @@ export default async function BlogPage({ params, searchParams }) {
 
         {faqItems.length > 0 ? (
           <div className="blog_faq">
-            <HomeFaq title="Questions about our blog" items={faqItems} />
+            <HomeFaq title={"Questions about\nour blog"} items={faqItems} />
           </div>
         ) : null}
 
@@ -447,7 +429,7 @@ export default async function BlogPage({ params, searchParams }) {
               <Link href="/services" className="cta_text">
                 See our <span>services</span>
               </Link>
-              <Link href={localizePath(lang, "/author")} className="cta_text">
+              <Link href={"/author"} className="cta_text">
                 Meet our <span>authors</span>
               </Link>
             </div>

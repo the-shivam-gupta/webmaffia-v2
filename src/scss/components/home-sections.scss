@@ -356,6 +356,11 @@
     @include mobile() {
         display: flex;
         flex-direction: column;
+        // The hero is `align-items: flex-start`, so without this the wrapper
+        // (and the image's 98% width) shrinks to the artwork's own small size.
+        // Full width keeps the banner artwork at the same size as the design.
+        width: 100%;
+        align-self: stretch;
 
         // Clip the image on its right so the artwork's grey card can't peek
         // out past the form's right edge. The picture is nudged right by 7rem

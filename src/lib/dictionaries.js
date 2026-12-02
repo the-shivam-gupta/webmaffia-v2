@@ -1,12 +1,5 @@
-import { DEFAULT_LOCALE, normalizeLocale } from "@/lib/i18n";
-
-/**
- * Static UI strings for the localized sections (blog + author).
- * Only English is filled in for now; add translations to hi / mr / ar below.
- * Missing keys fall back to English.
- */
-const dictionaries = {
-  en: {
+/** Static UI strings for the blog + author sections. */
+const strings = {
     "meta.blog.title": "SEO, GEO & Website Design Blog | Webmaffia",
     "meta.blog.description":
       "Insights on digital marketing, SEO, web development, AI, and brand strategy from the Webmaffia team.",
@@ -18,7 +11,7 @@ const dictionaries = {
     "breadcrumb.blog": "Blog",
     "breadcrumb.authors": "Authors",
 
-    "lang.switcherLabel": "Language",
+
 
     "blog.banner.subheading": "OUR BLOGS",
     "blog.banner.title1": "Creating a",
@@ -62,19 +55,14 @@ const dictionaries = {
     "author.postsTitle": "Articles by {name}",
     "author.emptyBefore": "No articles published yet. Browse all",
     "author.emptyLink": "our blogs",
-  },
-  hi: {},
-  mr: {},
-  ar: {},
 };
 
 /**
- * Looks up a UI string for `lang`, falling back to English, then to the key.
- * `{name}`-style placeholders are filled from `vars`.
+ * Looks up a UI string, falling back to the key. `{name}`-style placeholders
+ * are filled from `vars`.
  */
-export function t(lang, key, vars) {
-  const dict = dictionaries[normalizeLocale(lang)];
-  const template = dict?.[key] ?? dictionaries[DEFAULT_LOCALE][key] ?? key;
+export function t(key, vars) {
+  const template = strings[key] ?? key;
   if (!vars) return template;
   return template.replace(/\{(\w+)\}/g, (match, name) =>
     name in vars ? String(vars[name]) : match

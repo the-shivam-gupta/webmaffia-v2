@@ -21,11 +21,6 @@ import {
  *   - /<service>-in-<city>  legacy city-variant service URLs, kept only as a
  *     permanent redirect to /services/<service>-in-<city> so old indexed/shared
  *     links keep working.
- *
- * The dynamic segment is named `lang` (not `slug`) because Next requires
- * sibling dynamic segments at the same level to share a name, and the
- * blog/author section lives under app/[lang]. Here the value is an industry
- * or service location slug, never a locale.
  */
 export async function generateStaticParams() {
   const [industries, paths] = await Promise.all([
@@ -39,8 +34,8 @@ export async function generateStaticParams() {
   ]);
 
   return [
-    ...[...industrySlugs].map((slug) => ({ lang: slug })),
-    ...paths.map(({ serviceLocation }) => ({ lang: serviceLocation })),
+    ...[...industrySlugs].map((slug) => ({ slug })),
+    ...paths.map(({ serviceLocation }) => ({ slug: serviceLocation })),
   ];
 }
 
@@ -51,7 +46,7 @@ const previewRobots =
     : {};
 
 export async function generateMetadata({ params }) {
-  const { lang: slug } = await params;
+  const { slug } = await params;
   const url = `${SITE_URL}/${slug}`;
 
   const staticPage = getStaticIndustry(slug);
@@ -124,7 +119,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function TopLevelSlugPage({ params }) {
-  const { lang: slug } = await params;
+  const { slug } = await params;
 
   const staticPage = getStaticIndustry(slug);
   if (staticPage) {

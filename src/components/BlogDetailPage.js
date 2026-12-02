@@ -7,7 +7,6 @@ import BlogShare from "./BlogShare";
 import BlogStickyNav from "./BlogStickyNav";
 import GoogleSourceButtons from "./GoogleSourceButtons";
 import { t } from "@/lib/dictionaries";
-import { localizePath } from "@/lib/i18n";
 
 function Lines({ text }) {
   return text.split("\n").map((line, index) => (
@@ -33,7 +32,6 @@ const BLOG_SERVICES = [
 ];
 
 export default function BlogDetailPage({
-  lang = "en",
   slug,
   title,
   date,
@@ -63,9 +61,9 @@ export default function BlogDetailPage({
             <div className="blog_set">
               <div className="blog_page">
                 <nav className="blog_breadcrumb" aria-label="Breadcrumb">
-                  <Link href="/">{t(lang, "breadcrumb.home")}</Link>
+                  <Link href="/">{t("breadcrumb.home")}</Link>
                   <span aria-hidden="true">/</span>
-                  <Link href={localizePath(lang, "/blog")}>{t(lang, "breadcrumb.blog")}</Link>
+                  <Link href={"/blog"}>{t("breadcrumb.blog")}</Link>
                 </nav>
                 <h1>{title}</h1>
                 <div className="blog_meta">
@@ -79,8 +77,8 @@ export default function BlogDetailPage({
                 </div>
                 {author ? (
                   <div className="author_byline">
-                    {t(lang, "blog.detail.by")}{" "}
-                    <Link href={localizePath(lang, `/author/${author.slug}`)} className="link">{author.name}</Link>
+                    {t("blog.detail.by")}{" "}
+                    <Link href={`/author/${author.slug}`} className="link">{author.name}</Link>
                   </div>
                 ) : null}
                 {image ? (
@@ -95,7 +93,7 @@ export default function BlogDetailPage({
                     />
                     {postCategory ? (
                       <Link
-                        href={`${localizePath(lang, "/blog")}?category=${postCategory.slug}`}
+                        href={`${"/blog"}?category=${postCategory.slug}`}
                         className="blog_category_badge"
                       >
                         {postCategory.title}
@@ -138,7 +136,7 @@ export default function BlogDetailPage({
                 ) : null}
                 <div className="blog_services">
                   <div className="aside_title">
-                    <Lines text={t(lang, "blog.detail.servicesTitle")} />
+                    <Lines text={t("blog.detail.servicesTitle")} />
                   </div>
                   <div className="service_types">
                     {BLOG_SERVICES.map((service) => (
@@ -148,7 +146,7 @@ export default function BlogDetailPage({
                         data-service={service.num}
                         className="service_text"
                       >
-                        <span className="service_label">{t(lang, service.labelKey)}</span>
+                        <span className="service_label">{t(service.labelKey)}</span>
                       </Link>
                     ))}
                   </div>
@@ -184,7 +182,7 @@ export default function BlogDetailPage({
           data-section="other_detail_blogs"
         >
           <div className="detail_title">
-            <Lines text={t(lang, "blog.detail.relatedTitle")} />
+            <Lines text={t("blog.detail.relatedTitle")} />
           </div>
           <div className="other_blogs">
             {relatedPosts.map((post) => (
@@ -202,7 +200,7 @@ export default function BlogDetailPage({
                 </Link>
                 {post.category ? (
                   <Link
-                    href={`${localizePath(lang, "/blog")}?category=${post.category.slug}`}
+                    href={`${"/blog"}?category=${post.category.slug}`}
                     className="blog_category_badge"
                   >
                     {post.category.title}
@@ -217,7 +215,7 @@ export default function BlogDetailPage({
                         <span>{post.date}</span>
                         <span>{post.readTime}</span>
                       </div>
-                      <span className="blog_read_more">{t(lang, "blog.readMore")}</span>
+                      <span className="blog_read_more">{t("blog.readMore")}</span>
                     </div>
                   </Link>
                 </div>

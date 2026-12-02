@@ -3,16 +3,15 @@ import BlogDetailPage from "@/components/BlogDetailPage";
 import BlogStrapiArticle from "@/components/BlogStrapiArticle";
 import JsonLd from "@/components/JsonLd";
 import { buildFaqPageSchema, prepareStrapiArticleHtml } from "@/lib/blog-helpers";
-import { buildLocalizedAlternates, localesForSlug } from "@/lib/blog-seo";
+import { buildAlternates } from "@/lib/blog-seo";
 import { t } from "@/lib/dictionaries";
-import { DEFAULT_LOCALE, isLocale, localizePath } from "@/lib/i18n";
 import { buildBreadcrumbSchema, SITE_URL } from "@/lib/schema";
 import {
     formatBlogDate,
     getAllBlogCategories,
     getBlogBySlug,
     getBlogCategories,
-    getBlogsByLocale,
+    getBlog,
     getPostAuthor,
     getRelatedStrapiPosts,
     getSeoFields,
@@ -35,34 +34,23 @@ function BlogTitle({ heading }) {
 // CMS fetch failed) render on demand instead of 404ing.
 export const dynamicParams = true;
 
-// Runs once per locale from the [lang] layout. Only posts that really exist in
-// a locale are prerendered; anything else (e.g. English fallback under /hi/...)
-// renders on demand.
-export async function generateStaticParams({ params }) {
-    const { lang } = await params;
-    const postsByLocale = await getBlogsByLocale();
-    return (postsByLocale[lang] ?? []).map((post) => ({ slug: post.slug }));
+// Every post that exists in the CMS is prerendered at build time.
+export async function generateStaticParams() {
+    const posts = await getBlog();
+    return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }) {
-    const { lang, slug } = await params;
-    if (!isLocale(lang)) return {};
-
-    const post = await getBlogBySlug(slug, lang);
+    const { slug } = await params;
+    const post = await getBlogBySlug(slug);
 
     if (!post) {
-        return { title: t(lang, "meta.blog.title") };
+        return { title: t("meta.blog.title") };
     }
 
-    const title = post.heading?.replace(/\n/g, " ") ?? t(lang, "blog.detail.fallbackTitle");
+    const title = post.heading?.replace(/\n/g, " ") ?? t("blog.detail.fallbackTitle");
     const seo = getSeoFields(post.seo);
-    const postsByLocale = await getBlogsByLocale();
-    const alternates = buildLocalizedAlternates({
-        lang,
-        path: `/blog/${post.slug}`,
-        isFallback: post.isFallback,
-        availableLocales: localesForSlug(postsByLocale, post.slug),
-    });
+    const alternates = buildAlternates({ path: `/blog/${post.slug}` });
 
     return {
         title: seo.title ?? `${title} | Webmaffia`,
@@ -81,26 +69,22 @@ function toAbsoluteUrl(url) {
 }
 
 export default async function StrapiBlogPage({ params }) {
-    const { lang, slug } = await params;
-    if (!isLocale(lang)) notFound();
-
-    const post = await getBlogBySlug(slug, lang);
+    const { slug } = await params;
+    const post = await getBlogBySlug(slug);
 
     if (!post) {
         notFound();
     }
 
     if (post.slug !== slug) {
-        permanentRedirect(localizePath(lang, `/blog/${post.slug}`));
+        permanentRedirect(`/blog/${post.slug}`);
     }
 
     const preparedArticle = prepareStrapiArticleHtml(post.description);
-    const relatedPosts = await getRelatedStrapiPosts(post.slug, 3, lang);
-    const categories = await getAllBlogCategories(lang);
+    const relatedPosts = await getRelatedStrapiPosts(post.slug, 3);
+    const categories = await getAllBlogCategories();
 
-    // Fallback content is English, so its structured data points at the English URL.
-    const schemaLang = post.isFallback ? DEFAULT_LOCALE : lang;
-    const schemaPostPath = localizePath(schemaLang, `/blog/${post.slug}`);
+    const schemaPostPath = `/blog/${post.slug}`;
 
     const author = getPostAuthor(post);
     const headline = post.heading?.replace(/\n/g, " ") ?? "";
@@ -121,7 +105,7 @@ export default async function StrapiBlogPage({ params }) {
             ? {
                 "@type": "Person",
                 name: author.name,
-                url: `${SITE_URL}${localizePath(schemaLang, `/author/${author.slug}`)}`,
+                url: `${SITE_URL}/author/${author.slug}`,
             }
             : {
                 "@type": "Organization",
@@ -141,8 +125,8 @@ export default async function StrapiBlogPage({ params }) {
     };
 
     const breadcrumbSchema = buildBreadcrumbSchema([
-        { name: t(lang, "breadcrumb.home"), path: "/" },
-        { name: t(lang, "breadcrumb.blog"), path: localizePath(schemaLang, "/blog") },
+        { name: t("breadcrumb.home"), path: "/" },
+        { name: t("breadcrumb.blog"), path: "/blog" },
         { name: headline || post.slug, path: schemaPostPath },
     ]);
 
@@ -154,7 +138,6 @@ export default async function StrapiBlogPage({ params }) {
             <JsonLd data={breadcrumbSchema} />
             {faqPageSchema && <JsonLd data={faqPageSchema} />}
             <BlogDetailPage
-                lang={lang}
                 slug={post.slug}
                 title={<BlogTitle heading={post.heading} />}
                 date={formatBlogDate(post.date)}

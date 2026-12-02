@@ -4,7 +4,8 @@ import JsonLd from "@/components/JsonLd";
 import StatisticsBar from "@/components/StatisticsBar";
 import TeamLinkedIn from "@/components/TeamLinkedIn";
 import { LogoGridSection, SectionHead } from "@/components/HomePage";
-import { getHome, getMediaUrlsByIds } from "@/lib/strapiPage";
+import { getAwards, getHome, getMediaUrlsByIds } from "@/lib/strapiPage";
+import { buildHomeAwardCards } from "@/lib/awards";
 import { buildSections } from "@/lib/homeSections";
 import TeamFaq from "@/components/TeamFaq";
 import { formatUpdatedAt } from "@/lib/dates";
@@ -141,10 +142,17 @@ function TeamMember({ role, name, linkedin, photo }) {
 }
 
 export default async function TeamPage() {
-  const home = await getHome();
+  const [home, awards] = await Promise.all([getHome(), getAwards()]);
   const sections = buildSections(home?.sections);
   const statistics = sections.find((section) => section.type === "statistics");
-  const trophies = sections.find((section) => section.type === "trophies");
+  const homeTrophies = sections.find((section) => section.type === "trophies");
+  // Same award cards (and hover captions) as the homepage; falls back to the
+  // homepage CMS cards if the Awards list is empty.
+  const awardCards = buildHomeAwardCards(awards);
+  const trophies =
+    homeTrophies && awardCards.length
+      ? { ...homeTrophies, cards: awardCards }
+      : homeTrophies;
 
   // Photos come from the Strapi media library by file id, so replacing a file
   // there updates the page. Falls back to the stored `photo` URL.

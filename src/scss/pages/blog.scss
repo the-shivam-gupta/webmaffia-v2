@@ -94,7 +94,7 @@
         margin-top: 3rem;
         h2{
             font-size: 3.4rem;
-            font-weight: 500;
+            font-weight: 300;
             line-height: 1.25;
             margin-bottom: 2rem;
             @include mobile(){
@@ -113,12 +113,14 @@
     gap: 3rem; // items carry 1.2rem padding each, so this keeps the old visual spacing
     .recommended_title{
         align-self: flex-start;
-        font-size: 2rem;
-        font-weight: 500;
-        padding: 0 1.6rem 1.2rem;
-        border-bottom: .3rem solid $black;
+        // Same type as the FAQ questions (`.home_faqs_question`). No divider;
+        // the padding includes the old .3rem border so the spacing is unchanged.
+        font-size: vw(30);
+        font-weight: 300;
+        line-height: 1.3;
+        padding: 0 1.6rem 1.5rem;
         @include mobile(){
-            font-size: 4.4rem;
+            font-size: vw-mobile(18);
         }
     }
     .recommended_item{
@@ -141,7 +143,7 @@
         }
         .recommended_heading{
             font-size: 1.8rem;
-            font-weight: 500;
+            font-weight: 300;
             line-height: 1.3;
             margin-bottom: 1rem;
             display: -webkit-box;
@@ -241,7 +243,7 @@
         }
         .blog_item_title{
             font-size: 2.4rem;
-            font-weight: 500;
+            font-weight: 300;
             // width: 37rem;
 
             @include tablet(){
@@ -892,9 +894,9 @@ html.active .blog_listing .blog_about{
 .blog_search{
     display: flex;
     align-items: center;
-    gap: 1.2rem;
+    gap: 1.6rem;
     width: 100%;
-    max-width: 88rem;
+    max-width: 110rem;
     margin: 0 auto 3rem;
     @include mobile(){
         flex-direction: column;
@@ -910,7 +912,7 @@ html.active .blog_listing .blog_about{
         align-items: center;
         gap: 1.2rem;
         min-width: 0;
-        padding: .6rem .8rem .6rem 1.8rem;
+        padding: .9rem 1rem .9rem 2.6rem;
         background: $white;
         border: .1rem solid $black_10;
         border-radius: 99.9rem;
@@ -925,8 +927,8 @@ html.active .blog_listing .blog_about{
     }
     svg{
         flex: none;
-        width: 1.8rem;
-        height: 1.8rem;
+        width: 2.2rem;
+        height: 2.2rem;
         fill: none;
         stroke: $black_60;
         stroke-width: 1.8;
@@ -951,9 +953,9 @@ html.active .blog_listing .blog_about{
     input{
         flex: 1;
         min-width: 0;
-        padding: 1.2rem 0;
+        padding: 1.8rem 0;
         font: inherit;
-        font-size: 1.6rem;
+        font-size: 1.8rem;
         color: $black;
         background: transparent;
         border: 0;
@@ -981,11 +983,11 @@ html.active .blog_listing .blog_about{
             justify-content: space-between;
             gap: 1rem;
             width: 100%;
-            min-width: 19rem;
+            min-width: 24rem;
             height: 100%;
-            padding: 1.5rem 2rem;
+            padding: 2.2rem 2.8rem;
             font: inherit;
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             color: $black;
             background: $white;
             border: .1rem solid $black_10;
@@ -1024,10 +1026,10 @@ html.active .blog_listing .blog_about{
             top: calc(100% + 1.2rem);
             right: 0;
             z-index: 20;
-            min-width: 22rem;
-            max-height: 32rem;
+            min-width: 27rem;
+            max-height: 60rem; // roomy enough that the usual category list never scrolls
             margin: 0;
-            padding: .8rem;
+            padding: 1rem;
             overflow-y: auto;
             list-style: none;
             background: $white;
@@ -1038,12 +1040,13 @@ html.active .blog_listing .blog_about{
                 left: 0;
                 right: 0;
                 min-width: 0;
+                max-height: 28rem; // phones: exactly 3 options show (the rest scroll)
                 padding: 1.2rem;
                 border-radius: 3rem;
             }
             li{
-                padding: 1rem 1.4rem;
-                font-size: 1.5rem;
+                padding: 1.3rem 1.8rem;
+                font-size: 1.8rem;
                 color: $black;
                 border-radius: 1rem;
                 cursor: pointer;
@@ -1106,9 +1109,9 @@ html.active .blog_listing .blog_about{
     }
     button{
         flex: none;
-        padding: 1.1rem 2.4rem;
+        padding: 1.8rem 3.6rem;
         font: inherit;
-        font-size: 1.5rem;
+        font-size: 1.8rem;
         cursor: pointer;
         color: $white;
         background: $black;

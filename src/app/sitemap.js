@@ -4,13 +4,12 @@ import {
 } from "@/lib/serviceLocations";
 import {
   getAuthors,
-  getBlogsByLocale,
+  getBlog,
   getCampaigns,
   getCaseStudies,
   getIndustries,
 } from "@/lib/strapiPage";
 import { STATIC_INDUSTRY_SLUGS } from "@/lib/industries";
-import { DEFAULT_LOCALE, LOCALES, localizePath } from "@/lib/i18n";
 
 const SITE_URL = "https://www.webmaffia.com";
 
@@ -34,25 +33,13 @@ function toUrl(path) {
   return `${SITE_URL}${normalized}`;
 }
 
-function entry(path, { priority = 0.64, changeFrequency = "weekly", lastModified, languages } = {}) {
+function entry(path, { priority = 0.64, changeFrequency = "weekly", lastModified } = {}) {
   return {
     url: toUrl(path),
     lastModified: lastModified ? new Date(lastModified) : new Date(),
     changeFrequency,
     priority,
-    ...(languages ? { alternates: { languages } } : {}),
   };
-}
-
-/** hreflang map for a localized path, limited to the given locales (2+ only). */
-function hreflangMap(locales, path) {
-  if (locales.length < 2) return undefined;
-  const languages = {};
-  for (const lang of locales) languages[lang] = toUrl(localizePath(lang, path));
-  if (locales.includes(DEFAULT_LOCALE)) {
-    languages["x-default"] = toUrl(localizePath(DEFAULT_LOCALE, path));
-  }
-  return languages;
 }
 
 async function safeFetch(label, fn) {
@@ -65,8 +52,8 @@ async function safeFetch(label, fn) {
 }
 
 export default async function sitemap() {
-  const [blogsByLocale, authors, caseStudies, campaigns, services, locationPaths, industries] = await Promise.all([
-    safeFetch("blogs", getBlogsByLocale),
+  const [blogs, authors, caseStudies, campaigns, services, locationPaths, industries] = await Promise.all([
+    safeFetch("blogs", getBlog),
     safeFetch("authors", getAuthors),
     safeFetch("case studies", getCaseStudies),
     safeFetch("campaigns", getCampaigns),
@@ -75,10 +62,6 @@ export default async function sitemap() {
     safeFetch("industries", getIndustries),
   ]);
 
-  // safeFetch falls back to [] on failure; normalise to a locale map.
-  const postsByLocale = Array.isArray(blogsByLocale) ? {} : blogsByLocale;
-  const blogLocales = LOCALES.filter((lang) => (postsByLocale[lang] ?? []).length > 0);
-
   const servicePages = services.map((service) => `/services/${service.slug}`);
 
   const staticEntries = [
@@ -86,14 +69,7 @@ export default async function sitemap() {
       ({ path, priority, changeFrequency }) =>
         entry(path, { priority, changeFrequency })
     ),
-    // Blog index: one entry per locale that has posts, cross-linked via hreflang.
-    ...blogLocales.map((lang) =>
-      entry(localizePath(lang, "/blog"), {
-        priority: 0.8,
-        changeFrequency: "daily",
-        languages: hreflangMap(blogLocales, "/blog"),
-      })
-    ),
+    entry("/blog", { priority: 0.8, changeFrequency: "daily" }),
     // Static industry pages plus any Strapi ones, each URL once.
     ...[
       ...new Set([...STATIC_INDUSTRY_SLUGS, ...industries.map((item) => item.slug)]),
@@ -111,27 +87,15 @@ export default async function sitemap() {
     ),
   ];
 
-  // Blog posts: one entry per locale the post actually exists in (no fallback copies).
-  const slugLocales = new Map();
-  for (const lang of LOCALES) {
-    for (const post of postsByLocale[lang] ?? []) {
-      if (!post?.slug) continue;
-      slugLocales.set(post.slug, [...(slugLocales.get(post.slug) ?? []), lang]);
-    }
-  }
-
-  const blogEntries = LOCALES.flatMap((lang) =>
-    (postsByLocale[lang] ?? [])
-      .filter((post) => post?.slug)
-      .map((post) =>
-        entry(localizePath(lang, `/blog/${post.slug}`), {
-          priority: 0.64,
-          changeFrequency: "weekly",
-          lastModified: post.updatedAt || post.publishedAt || post.createdAt,
-          languages: hreflangMap(slugLocales.get(post.slug), `/blog/${post.slug}`),
-        })
-      )
-  );
+  const blogEntries = blogs
+    .filter((post) => post?.slug)
+    .map((post) =>
+      entry(`/blog/${post.slug}`, {
+        priority: 0.64,
+        changeFrequency: "weekly",
+        lastModified: post.updatedAt || post.publishedAt || post.createdAt,
+      })
+    );
 
   const authorEntries = authors
     .filter((author) => author?.slug)

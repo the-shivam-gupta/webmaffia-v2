@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toggleTheme } from "@/lib/theme";
 import { openKlaviyoPopup } from "@/lib/klaviyo";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { buildOfficeBlocks, telHref } from "@/lib/offices";
 
 const SERVICE_LINKS = [
@@ -206,8 +205,6 @@ const Header = ({ offices = [] }) => {
         </nav>
 
         <div className="right_menu">
-          {/* Language switcher (blog + author pages only) */}
-          {/* <LanguageSwitcher /> */}
 
           {/* Menu toggle */}
           <a href="" className="menu" onClick={openMenu} aria-label="Open menu">

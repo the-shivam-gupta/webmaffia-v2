@@ -3,9 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BlogListItem from "@/components/BlogListItem";
 import JsonLd from "@/components/JsonLd";
-import { buildLocalizedAlternates } from "@/lib/blog-seo";
+import { buildAlternates } from "@/lib/blog-seo";
 import { t } from "@/lib/dictionaries";
-import { DEFAULT_LOCALE, isLocale, localizePath } from "@/lib/i18n";
 import { buildBreadcrumbSchema, SITE_URL } from "@/lib/schema";
 import { getAuthorBySlug, getAuthors } from "@/lib/strapiPage";
 
@@ -25,40 +24,33 @@ function getInitials(name) {
         .join("");
 }
 
-function getAuthorDescription(lang, author) {
+function getAuthorDescription(author) {
     if (author.bio?.trim()) return author.bio.trim();
 
     const role = author.designation
-        ? t(lang, "author.roleAtWebmaffia", { designation: author.designation })
-        : t(lang, "author.roleDefault");
-    return t(lang, "author.metaDescription", { name: author.name, role });
+        ? t("author.roleAtWebmaffia", { designation: author.designation })
+        : t("author.roleDefault");
+    return t("author.metaDescription", { name: author.name, role });
 }
 
 export async function generateMetadata({ params }) {
-    const { lang, slug } = await params;
-    if (!isLocale(lang)) return {};
+    const { slug } = await params;
 
     const author = await getAuthorBySlug(slug);
 
     if (!author) {
-        return { title: t(lang, "author.metaFallbackTitle") };
+        return { title: t("author.metaFallbackTitle") };
     }
 
     return {
-        title: t(lang, "author.metaTitle", { name: author.name }),
-        description: getAuthorDescription(lang, author),
-        // Authors are not translated in Strapi, so non-English URLs canonicalise to English.
-        alternates: buildLocalizedAlternates({
-            lang,
-            path: `/author/${author.slug}`,
-            isFallback: true,
-        }),
+        title: t("author.metaTitle", { name: author.name }),
+        description: getAuthorDescription(author),
+        alternates: buildAlternates({ path: `/author/${author.slug}` }),
     };
 }
 
 export default async function AuthorPage({ params }) {
-    const { lang, slug } = await params;
-    if (!isLocale(lang)) notFound();
+    const { slug } = await params;
 
     const author = await getAuthorBySlug(slug);
 
@@ -69,7 +61,7 @@ export default async function AuthorPage({ params }) {
     const { blogs } = author;
     const avatarUrl = author.profileImage?.url;
     const postCount = blogs.length;
-    const authorUrl = `${SITE_URL}${localizePath(DEFAULT_LOCALE, `/author/${author.slug}`)}`;
+    const authorUrl = `${SITE_URL}/author/${author.slug}`;
 
     const personSchema = {
         "@context": "https://schema.org",
@@ -84,9 +76,9 @@ export default async function AuthorPage({ params }) {
     };
 
     const breadcrumbSchema = buildBreadcrumbSchema([
-        { name: t(lang, "breadcrumb.home"), path: "/" },
-        { name: t(lang, "breadcrumb.blog"), path: localizePath(lang, "/blog") },
-        { name: author.name, path: localizePath(lang, `/author/${author.slug}`) },
+        { name: t("breadcrumb.home"), path: "/" },
+        { name: t("breadcrumb.blog"), path: "/blog" },
+        { name: author.name, path: `/author/${author.slug}` },
     ]);
 
     return (
@@ -110,7 +102,7 @@ export default async function AuthorPage({ params }) {
                         )}
                     </div>
                     <div className="author_info">
-                        <span className="author_label">{t(lang, "author.label")}</span>
+                        <span className="author_label">{t("author.label")}</span>
                         <h1>{author.name}</h1>
                         {author.designation ? (
                             <div className="author_designation">{author.designation}</div>
@@ -118,26 +110,26 @@ export default async function AuthorPage({ params }) {
                         {author.bio?.trim() ? <p className="author_bio">{author.bio.trim()}</p> : null}
                         <div className="author_count">
                             {postCount}{" "}
-                            {t(lang, postCount === 1 ? "author.articleOne" : "author.articleMany")}
+                            {t(postCount === 1 ? "author.articleOne" : "author.articleMany")}
                         </div>
                     </div>
                 </section>
 
                 <section className="our_blog author_posts">
                     <h2 className="h5 author_posts_title">
-                        {t(lang, "author.postsTitle", { name: author.name })}
+                        {t("author.postsTitle", { name: author.name })}
                     </h2>
                     {postCount > 0 ? (
                         <div className="other_blogs">
                             {blogs.map((blog) => (
-                                <BlogListItem key={blog.id} post={blog} lang={lang} />
+                                <BlogListItem key={blog.id} post={blog} />
                             ))}
                         </div>
                     ) : (
                         <p className="author_empty">
-                            {t(lang, "author.emptyBefore")}{" "}
-                            <Link href={localizePath(lang, "/blog")} className="link">
-                                {t(lang, "author.emptyLink")}
+                            {t("author.emptyBefore")}{" "}
+                            <Link href={"/blog"} className="link">
+                                {t("author.emptyLink")}
                             </Link>
                             .
                         </p>
