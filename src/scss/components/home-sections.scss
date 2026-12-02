@@ -1284,8 +1284,10 @@ h2, .sub_heading{
     .awards_detail_line + .awards_detail_line{
         opacity: 0.7;
     }
+    // :focus-visible (not :focus) so a mouse click does not leave the card
+    // stuck in its hover state once the pointer moves away.
     .work_box .awards_work:hover,
-    .work_box .awards_work:focus{
+    .work_box .awards_work:focus-visible{
         img{
             // The logo is large now, so on hover it shrinks and lifts well
             // clear of the details underneath.
@@ -1303,7 +1305,7 @@ h2, .sub_heading{
     // Captionless variant (/about): the card still goes black with an inverted
     // logo on hover, but the logo stays put (nothing to lift it clear of).
     .work_box .awards_work--plain:hover,
-    .work_box .awards_work--plain:focus{
+    .work_box .awards_work--plain:focus-visible{
         img{
             transform: none;
             opacity: 1;
@@ -2434,7 +2436,23 @@ h3, .h2{
                     line-height: 1.35;
                 }
             }
-            > a:first-child:hover .blog_item_image .blog_item_img{
+            // The whole card is one click target: the title link stretches over
+            // the card (image link and text link share the same href), so the
+            // gap between the image and the text is clickable too.
+            position: relative;
+            > div > a::after{
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                width: auto;
+                height: auto;
+                background: none;
+                transform: none;
+            }
+            // The image link sits under the stretched link, so its zoom is
+            // triggered by hovering the card instead.
+            &:hover .blog_item_img{
                 transform: scale(1.1);
             }
         }
@@ -2927,6 +2945,10 @@ a:focus-visible .blog_read_more{
     opacity: 0.7;
     @include mobile(){
         max-width: none;
+        // The global `p` width is wider than the phone column and was clipping
+        // the right edge, so let the text fill the column and wrap.
+        width: auto;
+        overflow-wrap: anywhere;
         margin: 0 6.5rem 17.75rem;
         // The global mobile `p` size rule applies here.
     }

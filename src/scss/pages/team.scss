@@ -138,9 +138,7 @@
 }
 .team_faq_item{
     border-bottom: 0.1rem solid rgba(0, 0, 0, 0.15);
-    &:first-child{
-        border-top: 0.1rem solid rgba(0, 0, 0, 0.15);
-    }
+    // No divider above the first question (dividers sit between items only).
     &:last-child{
         border-bottom: 0;
     }

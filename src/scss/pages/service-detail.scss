@@ -51,6 +51,32 @@
             }
         }
     }
+    // Phones: the media wrapper shrank to the image's own width and sat at the
+    // left edge, and the picture was nudged right on top of that (-12rem here,
+    // -28px from the homepage rule), so the illustration looked off-centre.
+    // Make the wrapper the full width with the banner copy's side margins, and
+    // the picture / image fill it without any offset.
+    .hero_section .banner_media{
+        @include mobile(){
+            width: 100%;
+            align-self: stretch;
+            box-sizing: border-box;
+            padding: 0 vw-mobile(26);
+        }
+    }
+    .hero_section .banner_media picture:not(.detail_banner){
+        @include mobile(){
+            right: 0;
+            width: 100%;
+            margin: 1rem 0 0;
+        }
+        img{
+            @include mobile(){
+                width: 100%;
+                height: auto;
+            }
+        }
+    }
     h3, .h2{
         margin-bottom: 6rem;
     }
@@ -1008,6 +1034,13 @@ html.active .service_detail{
     margin-top: 0;
     margin-left: 0;
     margin-right: 0;
+    // Mobile: the testimonial illustration is not shown (light and dark alike).
+    @include mobile(){
+        .testimonial_top > img,
+        .testimonial_top > span{
+            display: none;
+        }
+    }
 }
 
 // "Our Other Services": large light heading, then a grid of numbered links —
@@ -1134,8 +1167,23 @@ html.active .service_detail{
         gap: 9.9rem;
     }
     .blog_item{
+        // The whole card is one click target: the title link stretches over the
+        // card (image link and text link share the same href), so the gap
+        // between the image and the text is clickable too. The category badge
+        // (z-index 2) stays clickable above it.
+        position: relative;
         > div{
             padding: 0;
+        }
+        > div > a::after{
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: auto;
+            height: auto;
+            background: none;
+            transform: none;
         }
         .blog_item_img{
             transition: transform 0.3s ease-in;

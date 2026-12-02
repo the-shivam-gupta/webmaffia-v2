@@ -59,6 +59,15 @@ export default function BlogCategorySelect({ categories, value = "" }) {
               onClick={() => choose(item.slug)}
             >
               {item.title}
+              <svg className="select_arrow" viewBox="0 0 24 12" aria-hidden="true" focusable="false">
+                <path
+                  d="M0 6H22.5M17 0.8L22.7 6L17 11.2"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeLinejoin="miter"
+                />
+              </svg>
             </li>
           ))}
         </ul>

@@ -238,12 +238,6 @@ export default async function BlogPage({ params, searchParams }) {
               <h1 className="blog_page_title">Blogs</h1>
             )}
           </div>
-          {newest && !isFiltered ? (
-            <p className="blog_updated">
-              Last updated: <time dateTime={newest.iso}>{newest.label}</time> ·{" "}
-              {blogs.length} {blogs.length === 1 ? "post" : "posts"}
-            </p>
-          ) : null}
           {showIntro ? (
             <div className="blog_intro">
               <p className="blog_intro_text">
@@ -261,6 +255,12 @@ export default async function BlogPage({ params, searchParams }) {
                 {newest ? `, and the newest was published on ${newest.label}` : ""}.
               </p>
             </div>
+          ) : null}
+          {newest && !isFiltered ? (
+            <p className="blog_updated">
+              Last updated: <time dateTime={newest.iso}>{newest.label}</time> ·{" "}
+              {blogs.length} {blogs.length === 1 ? "post" : "posts"}
+            </p>
           ) : null}
           {/* Search + category filter sit below the intro (right under the
               title when a search / category is active and there is no intro). */}

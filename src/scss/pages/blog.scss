@@ -512,6 +512,28 @@
     text-align: center;
     color: $black_60;
 }
+// Search / category header (dark theme): the divider, the small label and the
+// "View all articles" pill all went black-on-black.
+html.active .blog_filter_bar{
+    border-bottom-color: rgba($white, .2);
+    .blog_filter_label,
+    p{
+        color: rgba($white, .6);
+    }
+    .blog_filter_clear{
+        color: $white;
+        border-color: $white;
+        @media (hover: hover){
+            &:hover{
+                color: $black;
+                background: $white;
+            }
+        }
+    }
+}
+html.active .blog_filter_empty{
+    color: rgba($white, .6);
+}
 
 // Smaller badge on the grid cards (image sits at the top of .blog_item)
 .other_blogs .blog_item .blog_category_badge{
@@ -530,13 +552,30 @@
 // Blog listing header: "Blogs" title on the left, the search bar on the right.
 // "Last updated · N posts" line under the title row of the listing.
 .blog_listing .blog_updated{
-    margin: -1.5rem 0 4rem;
+    margin: 0 0 6rem;
     font-size: 1.4rem;
     opacity: 0.6;
     // A <p>: on phones the global p rule (!important) sets the size, so a small !important size is set here.
     @include mobile(){
-        margin: -2rem 0 6rem;
+        margin: 0 0 9rem;
         font-size: vw-mobile(12) !important;
+    }
+}
+// Sits right under the intro paragraph; the intro's own bottom gap shrinks so
+// the line reads as its caption and the spacing below stays the same.
+.blog_listing .blog_intro:has(+ .blog_updated){
+    margin-bottom: 2rem;
+    @include mobile(){
+        margin-bottom: 3rem;
+    }
+}
+// With no intro, it stays tucked under the title row as before.
+.blog_listing .blog_search_row + .blog_updated{
+    margin-top: -1.5rem;
+    margin-bottom: 4rem;
+    @include mobile(){
+        margin-top: -2rem;
+        margin-bottom: 6rem;
     }
 }
 html.active .blog_listing .blog_updated{
@@ -556,7 +595,7 @@ html.active .blog_listing .blog_updated{
     .blog_intro_text{
         width: 100%;
         margin: 0;
-        font-size: 1.8rem;
+        font-size: 2rem;
         font-weight: 300;
         line-height: 1.6;
         @include mobile(){
@@ -802,13 +841,15 @@ html.active .blog_listing .blog_about{
         flex: none;
         width: auto;
         margin: 0;
-        font-size: 5.6rem;
+        // Same type as the banner h1 (`.banner_content h1`): size, leading and
+        // tracking, on desktop and phones.
+        font-size: vw(140);
         font-weight: $exlight;
-        line-height: 1.1;
+        line-height: .95;
         letter-spacing: 0;
         color: $black;
         @include mobile(){
-            font-size: 8.4rem;
+            font-size: vw-mobile(40);
         }
     }
     // the search keeps its own size but sits on the right, not centred
@@ -862,7 +903,7 @@ html.active .blog_listing .blog_about{
         max-width: none;
         margin-bottom: 5rem;
     }
-    // the pill holding the search icon, input and button
+    // the bar holding the search icon, input and button
     .blog_search_bar{
         display: flex;
         flex: 1;
@@ -1006,18 +1047,59 @@ html.active .blog_listing .blog_about{
                 color: $black;
                 border-radius: 1rem;
                 cursor: pointer;
-                transition: background-color .2s ease;
+                // Same hover as the header's Services dropdown: no background,
+                // the text just fades.
+                transition: color .3s ease;
+                white-space: nowrap;
                 @include mobile(){
                     padding: 2rem 2.4rem;
                     font-size: 3.2rem;
                     border-radius: 2rem;
                 }
+                // Header-style arrow: keeps its own colour, nudges right on hover.
+                .select_arrow{
+                    display: inline-block;
+                    width: 1em;
+                    height: .5em;
+                    margin-left: .8em;
+                    vertical-align: middle;
+                    color: $black;
+                    transition: transform .3s ease;
+                }
                 &:hover{
-                    background: rgba(0, 0, 0, .06);
+                    color: $black_60;
+                    .select_arrow{
+                        transform: translateX(.6rem);
+                    }
                 }
                 &.active{
                     color: $white;
                     background: $black;
+                    .select_arrow{
+                        color: $white;
+                    }
+                }
+            }
+        }
+        html.active &{
+            .blog_search_menu{
+                background: $black;
+                border-color: rgba(255, 255, 255, .15);
+                li{
+                    color: $white;
+                    .select_arrow{
+                        color: $white;
+                    }
+                    &:hover{
+                        color: rgba($white, .6);
+                    }
+                    &.active{
+                        color: $black;
+                        background: $white;
+                        .select_arrow{
+                            color: $black;
+                        }
+                    }
                 }
             }
         }

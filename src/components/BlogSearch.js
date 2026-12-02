@@ -37,7 +37,10 @@ export default function BlogSearch({ defaultValue = "", category = "", categorie
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-4-4" />
           </svg>
+          {/* Uncontrolled + defaultValue only applies on mount, so key it on the
+              URL's query: "Clear search" / back / forward then reset the field. */}
           <input
+            key={defaultValue}
             type="search"
             name="q"
             defaultValue={defaultValue}
@@ -48,7 +51,7 @@ export default function BlogSearch({ defaultValue = "", category = "", categorie
         </div>
         <button type="submit">Search</button>
       </div>
-      {categories.length ? <BlogCategorySelect categories={categories} value={category} /> : null}
+      {categories.length ? <BlogCategorySelect key={category} categories={categories} value={category} /> : null}
     </form>
   );
 }
