@@ -22,7 +22,7 @@ export const PRIVACY_POLICY = {
       id: "who-we-are",
       title: "Who is responsible for your data at Webmaffia?",
       paragraphs: [
-        "Webmaffia is a digital marketing and web development agency operated by Pixtop Media Solutions Pvt Ltd, with offices in Mumbai, Bengaluru and Dubai. In this policy, “Webmaffia”, “we”, “us” and “our” refer to that company.",
+        "Webmaffia is a digital marketing and web development agency operated by Pixtop Media Solutions Pvt Ltd, with offices in Mumbai, Bengaluru, Dubai and the USA. In this policy, “Webmaffia”, “we”, “us” and “our” refer to that company.",
         "This policy applies to www.webmaffia.com and to the information you share with us through our forms, email, phone and social channels.",
       ],
     },

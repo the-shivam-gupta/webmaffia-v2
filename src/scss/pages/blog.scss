@@ -587,8 +587,16 @@ html.active .blog_listing .blog_updated{
 // Intro note under the title row. Same paragraph style as the card teasers
 // (".other_blogs .blog_item > div a p": 1.8rem, light weight, full width).
 .blog_listing .blog_intro{
-    max-width: 96rem;
+    // same width as the search bar below (column 1 of the ".blog_search_wrap" grid)
+    max-width: none;
+    width: calc(100% - 70rem);
     margin: 0 0 6rem;
+    @media all and (max-width: 1200px){
+        width: calc(100% - 40rem);
+    }
+    @media all and (max-width: 900px){
+        width: 100%;
+    }
     @include mobile(){
         max-width: none;
         margin-bottom: 9rem;
@@ -882,10 +890,28 @@ html.active .blog_listing .blog_about{
         gap: 8rem;
     }
     .blog_search{
+        // span both columns: the search bar keeps the banner's width (column 1)
+        // and the category dropdown sits after it, over the sidebar column
+        grid-column: 1 / -1;
         max-width: none;
         margin: 0 0 6rem;
+        .blog_search_bar{
+            flex: none;
+            width: calc(100% - 70rem); // = column 1 (wrap - sidebar - grid gap)
+            @media all and (max-width: 1200px){
+                width: calc(100% - 40rem);
+            }
+            @media all and (max-width: 900px){
+                flex: 1;
+                width: auto;
+            }
+        }
         @include mobile(){
             margin-bottom: 9rem;
+            .blog_search_bar{
+                flex: none;
+                width: auto;
+            }
         }
     }
 }

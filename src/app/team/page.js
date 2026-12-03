@@ -38,7 +38,7 @@ const TEAM_FAQS = [
   },
   {
     question: "Where is Webmaffia located?",
-    answer: "Webmaffia works from Mumbai, Bengaluru and Dubai.",
+    answer: "Webmaffia works from Mumbai, Bengaluru, Dubai and the USA.",
   },
   {
     question: "Who founded Webmaffia?",
@@ -80,7 +80,7 @@ const TEAM_PAGE_SCHEMA = {
 export const metadata = {
   title: "Webmaffia Team: 30 Strategists, Designers & Developers",
   description:
-    "Meet the 30 strategists, designers, developers and SEO specialists at Webmaffia. Offices in Mumbai, Bengaluru and Dubai. 14+ years, 175+ brands served.",
+    "Meet the 30 strategists, designers, developers and SEO specialists at Webmaffia. Offices in Mumbai, Bengaluru, Dubai and the USA. 14+ years, 175+ brands served.",
   alternates: {
     canonical: "https://www.webmaffia.com/team",
   },
@@ -104,8 +104,8 @@ function buildTeamBannerData() {
     subheading: { enabled: true, text: "TEAM" },
     title: { line1: "Meet the", line2: "Maffians" },
     descriptions: [
-      "Maffians is what we call the Webmaffia team: the 30 strategists, designers, developers, SEO specialists and writers on staff across Mumbai, Bengaluru and Dubai.",
-      "Webmaffia is a team of 30 strategists, designers, developers, SEO specialists and writers who build websites and run digital marketing for enterprise brands. Co-founded by Veera Ghuara Roy and Prasad Devadiga, we work from Mumbai, Bengaluru and Dubai. In 14+ years we have served 175+ brands and won 30+ industry awards, and our information security management is certified to ISO/IEC 27001:2022.",
+      "Maffians is what we call the Webmaffia team: the 30 strategists, designers, developers, SEO specialists and writers on staff across Mumbai, Bengaluru, Dubai and the USA.",
+      "Webmaffia is a team of 30 strategists, designers, developers, SEO specialists and writers who build websites and run digital marketing for enterprise brands. Co-founded by Veera Ghuara Roy and Prasad Devadiga, we work from Mumbai, Bengaluru, Dubai and the USA. In 14+ years we have served 175+ brands and won 30+ industry awards, and our information security management is certified to ISO/IEC 27001:2022.",
     ],
     images: {
       banner: {
@@ -235,8 +235,8 @@ export default async function TeamPage() {
           />
           <p className="section_description team_intro">
             Serious about the work. Not about ourselves: that is how the 30 people at
-            Webmaffia describe the studio. The team works from Mumbai, Bengaluru and
-            Dubai, organised in pods of six specialists: an account lead, a strategist,
+            Webmaffia describe the studio. The team works from Mumbai, Bengaluru, Dubai
+            and the USA, organised in pods of six specialists: an account lead, a strategist,
             a designer, a developer, an SEO lead and a writer.
           </p>
           <div className="team_life_grid">
@@ -271,7 +271,7 @@ export default async function TeamPage() {
             Maintained by the Webmaffia team. Webmaffia is a digital agency of 30
             strategists, designers, developers, SEO specialists and writers,
             co-founded by Veera Ghuara Roy and Prasad Devadiga, with offices in
-            Mumbai, Bengaluru and Dubai. Certified to ISO/IEC 27001:2022.
+            Mumbai, Bengaluru, Dubai and the USA. Certified to ISO/IEC 27001:2022.
           </p>
           {TEAM_UPDATED && (
             <p className="team_updated">

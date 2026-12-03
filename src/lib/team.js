@@ -115,7 +115,7 @@ export const TEAM_FAQS = [
   {
     question: "Who founded Webmaffia?",
     answer:
-      "Webmaffia was co-founded by Veera Ghuara Roy and Prasad Devadiga in 2012. It operates as Pintop Media Solutions Pvt Ltd from Mumbai, with offices in Bengaluru and Dubai.",
+      "Webmaffia was co-founded by Veera Ghuara Roy and Prasad Devadiga in 2012. It operates as Pintop Media Solutions Pvt Ltd from Mumbai, with offices in Bengaluru, Dubai and the USA.",
   },
   {
     question: "How big is the Webmaffia team?",
@@ -130,7 +130,7 @@ export const TEAM_FAQS = [
   {
     question: "Where is the Webmaffia team based?",
     answer:
-      "The team works from Mumbai, Bengaluru and Dubai, and serves clients across India and the UAE.",
+      "The team works from Mumbai, Bengaluru, Dubai and the USA, and serves clients across India and the UAE.",
   },
   {
     question: "Is Webmaffia hiring?",
