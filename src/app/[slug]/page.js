@@ -1,7 +1,5 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import IndustryDetailPage from "@/components/IndustryDetailPage";
-import StaticIndustryPage from "@/components/StaticIndustryPage";
-import { getStaticIndustry, STATIC_INDUSTRY_SLUGS } from "@/lib/industries";
 import { SITE_URL } from "@/lib/schema";
 import {
   getAllServiceLocationPaths,
@@ -16,8 +14,7 @@ import {
 
 /**
  * Top-level single-segment pages:
- *   - /<industry-slug>  industry pages: static content (src/lib/industries)
- *     first, otherwise the CMS entry from Strapi `industries`
+ *   - /<industry-slug>  industry pages from the Strapi `industries` collection
  *   - /<service>-in-<city>  legacy city-variant service URLs, kept only as a
  *     permanent redirect to /services/<service>-in-<city> so old indexed/shared
  *     links keep working.
@@ -28,10 +25,9 @@ export async function generateStaticParams() {
     getAllServiceLocationPaths(),
   ]);
 
-  const industrySlugs = new Set([
-    ...STATIC_INDUSTRY_SLUGS,
-    ...industries.filter((item) => item.slug).map((item) => item.slug),
-  ]);
+  const industrySlugs = new Set(
+    industries.filter((item) => item.slug).map((item) => item.slug)
+  );
 
   return [
     ...[...industrySlugs].map((slug) => ({ slug })),
@@ -48,39 +44,6 @@ const previewRobots =
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const url = `${SITE_URL}/${slug}`;
-
-  const staticPage = getStaticIndustry(slug);
-  if (staticPage) {
-    return {
-      title: staticPage.seo.title,
-      description: staticPage.seo.description,
-      alternates: { canonical: url },
-      robots: {
-        index: true,
-        follow: true,
-        "max-snippet": -1,
-        "max-image-preview": "large",
-        "max-video-preview": -1,
-      },
-      openGraph: {
-        type: "website",
-        locale: "en_IN",
-        siteName: "Webmaffia",
-        url,
-        title: staticPage.seo.title,
-        description: staticPage.seo.description,
-        images: [
-          {
-            url: `${SITE_URL}${staticPage.hero.image.src}`,
-            width: staticPage.hero.image.width,
-            height: staticPage.hero.image.height,
-          },
-        ],
-      },
-      twitter: { card: "summary_large_image" },
-      ...previewRobots,
-    };
-  }
 
   const industry = await getIndustryBySlug(slug);
   if (!industry) return {};
@@ -120,11 +83,6 @@ export async function generateMetadata({ params }) {
 
 export default async function TopLevelSlugPage({ params }) {
   const { slug } = await params;
-
-  const staticPage = getStaticIndustry(slug);
-  if (staticPage) {
-    return <StaticIndustryPage page={staticPage} />;
-  }
 
   const industry = await getIndustryBySlug(slug);
   if (industry) {

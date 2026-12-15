@@ -9,7 +9,6 @@ import {
   getCaseStudies,
   getIndustries,
 } from "@/lib/strapiPage";
-import { STATIC_INDUSTRY_SLUGS } from "@/lib/industries";
 
 const SITE_URL = "https://www.webmaffia.com";
 
@@ -70,12 +69,12 @@ export default async function sitemap() {
         entry(path, { priority, changeFrequency })
     ),
     entry("/blog", { priority: 0.8, changeFrequency: "daily" }),
-    // Static industry pages plus any Strapi ones, each URL once.
-    ...[
-      ...new Set([...STATIC_INDUSTRY_SLUGS, ...industries.map((item) => item.slug)]),
-    ].map((slug) =>
-      entry(`/${slug}`, { priority: 0.8, changeFrequency: "monthly" })
-    ),
+    // Industry pages from Strapi.
+    ...industries
+      .filter((item) => item.slug)
+      .map((item) =>
+        entry(`/${item.slug}`, { priority: 0.8, changeFrequency: "monthly" })
+      ),
     ...servicePages.map((path) =>
       entry(path, { priority: 0.8, changeFrequency: "monthly" })
     ),
