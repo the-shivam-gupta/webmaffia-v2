@@ -9,19 +9,39 @@ import { buildBreadcrumbSchema, buildFaqSchema, SITE_URL } from "@/lib/schema";
 import { getStrapiImageUrl } from "@/lib/strapiPage";
 
 const ICONS = {
-  design: <><rect x="3" y="4" width="18" height="12" rx="1.5" /><path d="M8 20h8M12 16v4" /></>,
+  compass: <><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></>,
   code: <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
-  db: <><ellipse cx="12" cy="5.5" rx="7" ry="2.5" /><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" /></>,
+  seo: <><circle cx="10.5" cy="10.5" r="7" /><path d="m21 21-5.5-5.5M7.5 12.5v-2M10.5 12.5v-4M13.5 12.5v-3" /></>,
+  chip: <><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></>,
+  social: <><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></>,
+  doc: <path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h6" />,
+  app: <><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></>,
+  mega: <path d="M3 10v4l11 5V5zM18 9a4 4 0 0 1 0 6M6 14l1.5 6" />,
+  users: <><circle cx="9" cy="8" r="3.5" /><path d="M2 21a7 7 0 0 1 14 0M17 5a3.5 3.5 0 0 1 0 7M19 21a6 6 0 0 0-3-5" /></>,
+  spark: <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />,
+  chart: <path d="M3 3v18h18M7 15l4-4 3 3 5-6" />,
   shield: <path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6L12 3Z" />,
-  home: <path d="m3 11 9-7 9 7v9H3zM9 20v-6h6v6" />,
-  sell: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M4 10h16M10 10v10" /></>,
-  speed: <path d="M4 18a8 8 0 1 1 16 0M12 18l4-6" />,
-  user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></>,
 };
 
-// The CMS has no icon field, so cards pick an icon by position.
-const SERVICE_ICONS = ["design", "code", "db"];
-const WHY_ICONS = ["home", "sell", "speed", "user"];
+// The CMS has no icon field, so service cards pick an icon from their title
+// (falling back to position); "Why Webmaffia" cards use position.
+const SERVICE_ICON_RULES = [
+  [/strateg/i, "compass"],
+  [/design|develop/i, "code"],
+  [/\bseo\b|search/i, "seo"],
+  [/\bai\b|automation/i, "chip"],
+  [/social/i, "social"],
+  [/content/i, "doc"],
+  [/app store|\baso\b/i, "app"],
+  [/influenc/i, "mega"],
+];
+const SERVICE_ICONS = ["compass", "code", "seo", "chip", "social", "doc", "app", "mega"];
+const WHY_ICONS = ["users", "spark", "chart", "shield"];
+
+function serviceIcon(title, index) {
+  const hit = SERVICE_ICON_RULES.find(([re]) => re.test(title ?? ""));
+  return hit ? hit[1] : SERVICE_ICONS[index % SERVICE_ICONS.length];
+}
 
 function Icon({ name }) {
   return (
@@ -202,10 +222,15 @@ export default function IndustryDetailPage({ industry }) {
           {servicesSection && (
             <section className="re_block" aria-labelledby="services-h">
               <h2 id="services-h">{servicesSection.title}</h2>
-              <div className="re_cols re_cols3">
+              {/* 3 cards fit one row; more (e.g. 8 services) wrap 4 per row with row gaps. */}
+              <div
+                className={`re_cols ${
+                  (servicesSection.card ?? []).length > 3 ? "re_cols4" : "re_cols3"
+                }`}
+              >
                 {(servicesSection.card ?? []).map((item, i) => (
                   <article key={item.id}>
-                    <Icon name={SERVICE_ICONS[i % SERVICE_ICONS.length]} />
+                    <Icon name={serviceIcon(item.title, i)} />
                     <h3>{item.title}</h3>
                     <p>{clean(item.subtitle)}</p>
                   </article>
